@@ -81,7 +81,7 @@ export default function Stories({ stories }: { stories: Story[] }) {
       <div className="stories" aria-label="Story-lər">
         <ul className="stories__track">
           {stories.map((s, i) => (
-            <li key={s.id}>
+            <li key={s.id} style={{ "--i": i } as React.CSSProperties}>
               <button
                 type="button"
                 className={`story-chip${seen.has(s.id) ? " is-seen" : ""}`}

@@ -34,7 +34,12 @@ export default function Home() {
             Natiqlik və şəxsi inkişaf təlimləri · {site.founded}-ci ildən
           </p>
           <h1 className="hero__title">
-            Danış ki, <em>eşitsinlər.</em>
+            <span className="hero__line">
+              <span>Danış ki,</span>
+            </span>{" "}
+            <span className="hero__line">
+              <em>eşitsinlər.</em>
+            </span>
           </h1>
           <p className="hero__lead">
             Karnegi Klub insanlara auditoriya qarşısında sərbəst danışmağı, inamla ünsiyyət qurmağı və öz potensialını üzə
