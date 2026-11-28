@@ -109,7 +109,7 @@ export default function TrialPopup() {
               </div>
               <label className="field">
                 <span>Telefon</span>
-                <input name="phone" type="tel" required autoComplete="tel" placeholder="+994" pattern="[+0-9 ()-]{7,}" />
+                <input name="phone" type="tel" required autoComplete="tel" placeholder="+994" pattern="[\d\s\+\(\)\-]{7,}" />
               </label>
               <button type="submit" className="btn btn--blue btn--wide">
                 {trial.button}

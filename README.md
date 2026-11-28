@@ -7,7 +7,7 @@ Karnegi Klub (Azərbaycan) üçün yeni sayt: natiqlik, ünsiyyət və şəxsi i
 - **Next.js 16** (App Router, TypeScript) — bütün səhifələr statik generasiya olunur
 - **PostgreSQL 17** — `docker-compose.yml`-də hazırdır, növbəti mərhələdə (admin panel, müraciətlər) qoşulacaq
 - **Docker** — `Dockerfile` (standalone build) və `docker-compose.yml` (web + db)
-- Şrift: Montserrat (`@fontsource-variable/montserrat`, saytın özündən yüklənir, Azərbaycan hərflərini tam dəstəkləyir)
+- Şrift: Montserrat (`@fontsource-variable/montserrat`, saytın özündən yüklənir, Azərbaycan hərflərini tam dəstəkləyir). Endirim bannerində Gilroy (`src/fonts/`, “ə/Ə” hərfləri əlavə edilib). Gilroy kommersiya şriftidir, veb lisenziyası lazımdır
 
 ## İşə salmaq
 

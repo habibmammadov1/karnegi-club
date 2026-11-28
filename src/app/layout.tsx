@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/montserrat/index.css";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -28,11 +29,25 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+// Gilroy: yalnız endirim bannerində işlədilir (fayllara Azərbaycan “ə/Ə” hərfi əlavə olunub).
+// preload: false — şrift yalnız banner olan səhifədə yüklənir.
+const gilroy = localFont({
+  variable: "--font-gilroy",
+  display: "swap",
+  preload: false,
+  src: [
+    { path: "../fonts/gilroy-400.woff", weight: "400", style: "normal" },
+    { path: "../fonts/gilroy-500.woff", weight: "500", style: "normal" },
+    { path: "../fonts/gilroy-700.woff", weight: "700", style: "normal" },
+    { path: "../fonts/gilroy-800.woff", weight: "800", style: "normal" },
+  ],
+});
+
 export const viewport: Viewport = { themeColor: "#018BCF" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="az" suppressHydrationWarning>
+    <html lang="az" className={gilroy.variable} suppressHydrationWarning>
       <head>
         {/* Animasiyalar üçün: istifadəçi hərəkəti azaltmayıbsa "motion" sinfi əlavə olunur.
             Skript 4 saniyəyə işə düşməsə, sinif götürülür ki, məzmun gizli qalmasın. */}
