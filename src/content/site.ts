@@ -328,6 +328,7 @@ export const stories: Story[] = [
     id: "natiq",
     label: "Xarizmatik Natiq",
     mark: "Nq",
+    cover: "/images/stories/natiq.jpg",
     slides: [
       { kicker: "Yeni qrup", title: "Xarizmatik Natiq", body: "12 saat, 4 dərs. Auditoriya qarşısında sərbəst danışmağı öyrənin.", image: "/images/necef-forum.jpg" },
       { kicker: "Format", title: "80% təcrübə", body: "Hər iştirakçı qrup önündə, cütlükdə və kiçik qruplarda dəfələrlə çıxış edir." },
@@ -338,6 +339,7 @@ export const stories: Story[] = [
     id: "reyler",
     label: "Rəylər",
     mark: "“ ”",
+    cover: "/images/stories/reyler.jpg",
     slides: [
       { kicker: "Nərgiz Əliyeva", title: "Təlimdən sonra natiqlik yarışmasında qalib oldum." },
       { kicker: "Səməndər Səfərli", title: "Qorxularımızın nə qədər boş olduğunu öyrəndik." },
@@ -348,6 +350,7 @@ export const stories: Story[] = [
     id: "reqemler",
     label: "Rəqəmlər",
     mark: "10k",
+    cover: "/images/stories/reqemler.jpg",
     slides: [
       { kicker: "2011-dən bəri", title: "10 000+ iştirakçı", body: "Fərdi, qrup və korporativ formatlarda." },
       { kicker: "Dr. Nəcəf Allahverdiyev", title: "30 000 iştirakçı", body: "2 000 təlim və masterklass, 6 000 saat." },
@@ -357,6 +360,7 @@ export const stories: Story[] = [
     id: "korporativ",
     label: "Korporativ",
     mark: "B2B",
+    cover: "/images/stories/korporativ.jpg",
     slides: [
       { kicker: "Korporativ təlimlər", title: "Komandanız üçün", body: "Ünsiyyət, təqdimat və satış bacarıqları. Motivasiya və komanda ruhu." },
       { kicker: "Bizə etibar edənlər", title: "Toyota, Lexus, Red Bull, ASAN Xidmət", body: "və onlarla digər şirkət və təşkilat." },
@@ -366,7 +370,7 @@ export const stories: Story[] = [
     id: "telimci",
     label: "Təlimçi",
     mark: "NA",
-    cover: "/images/necef-urek.jpg",
+    cover: "/images/stories/telimci.jpg",
     slides: [
       { kicker: "Təlimçi", title: "Dr. Nəcəf Allahverdiyev", body: "Biznes-trener, kouç, NLP-Master. Beynəlxalq Oratorlar Çempionatının mükafatçısı.", image: "/images/necef-portret.jpg" },
       { kicker: "Səhnədə", title: "2 000 təlim və masterklass", body: "6 000 saat, 30 000 iştirakçı.", image: "/images/necef-sehne.jpg", cta: { label: "Haqqımızda", href: "/haqqimizda" } },
@@ -376,6 +380,7 @@ export const stories: Story[] = [
     id: "youtube",
     label: "Video",
     mark: "▶",
+    cover: "/images/stories/youtube.jpg",
     slides: [
       { kicker: "YouTube", title: "Pulsuz video dərslər", body: "Natiqlik və ünsiyyət haqqında qısa videolar.", cta: { label: "Kanala keç", href: "https://www.youtube.com/@dr.ncfallahverdiyev6665" } },
     ],
@@ -384,6 +389,7 @@ export const stories: Story[] = [
     id: "elaqe",
     label: "Qeydiyyat",
     mark: "+",
+    cover: "/images/stories/elaqe.jpg",
     slides: [
       { kicker: "Sual var?", title: "+994 55 444 14 00", body: "Zəng edin və ya müraciət formunu doldurun.", cta: { label: "Müraciət et", href: "/elaqe#muraciet" } },
     ],

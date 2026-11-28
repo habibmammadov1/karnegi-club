@@ -1406,10 +1406,24 @@ img {
 .footer__social {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
-  margin-top: 8px;
+  gap: 10px;
+  margin-top: 12px;
+}
+.footer__social a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   color: var(--white);
-  font-weight: 500;
+  transition: background-color 0.25s, border-color 0.25s, transform 0.3s var(--ease, ease);
+}
+.footer .footer__social a:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+  transform: translateY(-2px);
 }
 .footer__note {
   margin-top: 14px;

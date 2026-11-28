@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { nav, programs, site } from "@/content/site";
+import SocialIcon, { socialLabels, type SocialName } from "@/components/SocialIcon";
 
 export default function Footer() {
   return (
@@ -41,20 +42,19 @@ export default function Footer() {
         <div>
           <p className="footer__h">Əlaqə</p>
           <ul>
-            {site.phones.map((p) => (
-              <li key={p}>
-                <a href={`tel:${p.replace(/\s/g, "")}`}>{p}</a>
-              </li>
-            ))}
+            <li>
+              <a href={`tel:${site.phones[0].replace(/\s/g, "")}`}>{site.phones[0]}</a>
+            </li>
             <li>
               <a href={`mailto:${site.email}`}>{site.email}</a>
             </li>
             <li>{site.address}</li>
             <li className="footer__social">
-              <a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
-              <a href={site.social.youtube} target="_blank" rel="noopener">YouTube</a>
-              <a href={site.social.facebook} target="_blank" rel="noopener">Facebook</a>
-              <a href={site.social.tiktok} target="_blank" rel="noopener">TikTok</a>
+              {(["instagram", "youtube", "facebook", "tiktok"] as SocialName[]).map((name) => (
+                <a key={name} href={site.social[name]} target="_blank" rel="noopener" aria-label={socialLabels[name]} title={socialLabels[name]}>
+                  <SocialIcon name={name} />
+                </a>
+              ))}
             </li>
           </ul>
         </div>
