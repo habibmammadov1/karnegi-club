@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { nav, site, type NavItem } from "@/content/site";
+import { getContent, ui } from "@/content";
+import type { NavItem } from "@/content/site";
+import { useLang } from "@/components/LangProvider";
+import { lp, stripLang } from "@/i18n";
 
 const tel = (p: string) => `tel:${p.replace(/\s/g, "")}`;
 
@@ -15,7 +18,12 @@ function isActive(pathname: string, item: NavItem) {
 }
 
 export default function Header() {
-  const pathname = usePathname();
+  const lang = useLang();
+  const { nav, site } = getContent(lang);
+  const t = ui[lang];
+  const fullPath = usePathname();
+  // Aktiv bəndi tapmaq üçün dil prefiksi olmayan ünvan
+  const pathname = stripLang(fullPath);
   const [menu, setMenu] = useState(false); // mobil menyu
   const [drop, setDrop] = useState<string | null>(null); // açıq alt menyu (href)
 
@@ -23,7 +31,7 @@ export default function Header() {
   useEffect(() => {
     setMenu(false);
     setDrop(null);
-  }, [pathname]);
+  }, [fullPath]);
 
   useEffect(() => {
     if (!drop && !menu) return;
@@ -59,6 +67,14 @@ export default function Header() {
               {site.address}
             </li>
           </ul>
+          <div className="topbar__end">
+          <nav className="topbar__lang" aria-label={t.language}>
+            {(["az", "ru"] as const).map((l) => (
+              <a key={l} href={lp(l, pathname)} hrefLang={l} lang={l} className={l === lang ? "is-active" : undefined} aria-current={l === lang ? "true" : undefined}>
+                {l.toUpperCase()}
+              </a>
+            ))}
+          </nav>
           <ul className="topbar__social">
             <li>
               <a href={site.social.facebook} target="_blank" rel="noopener" aria-label="Facebook">
@@ -76,12 +92,13 @@ export default function Header() {
               </a>
             </li>
           </ul>
+          </div>
         </div>
       </div>
 
       <header className="header">
         <div className="wrap header__inner">
-          <Link href="/" className="logo" aria-label="Karnegi Klub, əsas səhifə">
+          <Link href={lp(lang, "/")} className="logo" aria-label={t.homeAria}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/logo.png" alt="Karnegi Klub" width={224} height={70} />
           </Link>
@@ -91,7 +108,7 @@ export default function Header() {
             className={`burger${menu ? " is-open" : ""}`}
             aria-expanded={menu}
             aria-controls="main-nav"
-            aria-label={menu ? "Menyunu bağla" : "Menyunu aç"}
+            aria-label={menu ? t.menuClose : t.menuOpen}
             onClick={() => setMenu(!menu)}
           >
             <span />
@@ -99,14 +116,14 @@ export default function Header() {
             <span />
           </button>
 
-          <nav id="main-nav" className={`nav${menu ? " is-open" : ""}`} aria-label="Əsas menyu">
+          <nav id="main-nav" className={`nav${menu ? " is-open" : ""}`} aria-label={t.mainMenu}>
             <ul className="nav__list">
               {nav.map((item, i) => {
                 const active = isActive(pathname, item);
                 const cta = i === nav.length - 1; // sonuncu bənd (Əlaqə) düymə kimi
                 const link = (
                   <Link
-                    href={item.href}
+                    href={lp(lang, item.href)}
                     className={`nav__link${active ? " is-active" : ""}${cta ? " nav__link--cta" : ""}`}
                     aria-current={pathname === item.href ? "page" : undefined}
                   >
@@ -131,7 +148,7 @@ export default function Header() {
                       className="nav__toggle"
                       aria-expanded={open}
                       aria-controls={id}
-                      aria-label={`${item.label} alt menyusu`}
+                      aria-label={t.submenu(item.label)}
                       // Siçan/toxunuş açır (hover artıq açıb), klaviatura açıb-bağlayır
                       onClick={(e) => setDrop(e.detail === 0 && open ? null : item.href)}
                     >
@@ -143,7 +160,7 @@ export default function Header() {
                       {item.children.map((group, g) => (
                         <div key={g} className="drop__group">
                           {group.title && group.href && (
-                            <Link href={group.href} className="drop__title">
+                            <Link href={lp(lang, group.href)} className="drop__title">
                               {group.title}
                             </Link>
                           )}
@@ -151,7 +168,7 @@ export default function Header() {
                             <ul>
                               {group.links.map((l) => (
                                 <li key={l.href}>
-                                  <Link href={l.href} className={pathname === l.href ? "is-active" : undefined}>
+                                  <Link href={lp(lang, l.href)} className={pathname === l.href ? "is-active" : undefined}>
                                     {l.label}
                                   </Link>
                                 </li>

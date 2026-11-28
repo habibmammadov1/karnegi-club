@@ -1,18 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { programs } from "@/content/site";
+import { getContent, ui } from "@/content";
+import { useLang } from "@/components/LangProvider";
 
 export default function ContactForm() {
+  const lang = useLang();
+  const { programs } = getContent(lang);
+  const t = ui[lang].form;
   const [sent, setSent] = useState(false);
 
   if (sent)
     return (
       <div className="form form--done" role="status">
-        <p className="form__done-title">Müraciətiniz qəbul edildi</p>
-        <p>Komandamız qısa zamanda sizinlə əlaqə saxlayacaq.</p>
+        <p className="form__done-title">{t.doneTitle}</p>
+        <p>{t.doneText}</p>
         <button type="button" className="btn btn--ghost" onClick={() => setSent(false)}>
-          Yeni müraciət
+          {t.again}
         </button>
       </div>
     );
@@ -27,29 +31,29 @@ export default function ContactForm() {
       }}
     >
       <label className="field">
-        <span>Ad və soyad</span>
+        <span>{t.name}</span>
         <input name="name" required autoComplete="name" />
       </label>
       <label className="field">
-        <span>Telefon</span>
+        <span>{t.phone}</span>
         <input name="phone" type="tel" required autoComplete="tel" placeholder="+994" />
       </label>
       <label className="field">
-        <span>Təlim</span>
+        <span>{t.program}</span>
         <select name="program" defaultValue="">
           <option value="" disabled>
-            Seçin
+            {t.choose}
           </option>
           {programs.map((p) => (
             <option key={p.slug} value={p.slug}>
               {p.title}
             </option>
           ))}
-          <option value="korporativ">Korporativ təlim</option>
+          <option value="korporativ">{t.corporate}</option>
         </select>
       </label>
       <button type="submit" className="btn btn--blue btn--wide">
-        Müraciət göndər
+        {t.submit}
       </button>
     </form>
   );

@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ui } from "@/content";
+import { useLang } from "@/components/LangProvider";
 
 // Ana səhifədəki video. Brauzerlər səsli avtomatik oxutmanı blokladığı üçün
 // video səssiz başlayır, səsi istifadəçi düymə ilə açır.
 export default function HeroVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+  const t = ui[useLang()].video;
   const video = useRef<HTMLVideoElement | null>(null);
   const [muted, setMuted] = useState(true);
   const [paused, setPaused] = useState(false);
@@ -65,7 +68,7 @@ export default function HeroVideo({ src, poster, label }: { src: string; poster:
         onPause={() => setPaused(true)}
       />
       <div className="hvideo__controls">
-        <button type="button" className="hvideo__btn" onClick={togglePlay} aria-label={paused ? "Videonu davam etdir" : "Videonu dayandır"}>
+        <button type="button" className="hvideo__btn" onClick={togglePlay} aria-label={paused ? t.play : t.pause}>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
             {paused ? <path fill="currentColor" d="M8 5v14l11-7z" /> : <path fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z" />}
           </svg>
@@ -79,7 +82,7 @@ export default function HeroVideo({ src, poster, label }: { src: string; poster:
               <path d="M16 8.500a5 5 0 010 7M18.500 6a8.500 8.500 0 010 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             )}
           </svg>
-          {muted ? "Səsi aç" : "Səsi bağla"}
+          {muted ? t.soundOn : t.soundOff}
         </button>
       </div>
     </div>

@@ -2,10 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Story } from "@/content/site";
+import { ui } from "@/content";
+import { useLang } from "@/components/LangProvider";
+import { lp } from "@/i18n";
 
 const SLIDE_MS = 5000;
 
 export default function Stories({ stories }: { stories: Story[] }) {
+  const lang = useLang();
+  const t = ui[lang];
   const [open, setOpen] = useState<number | null>(null);
   const [slide, setSlide] = useState(0);
   const [seen, setSeen] = useState<Set<string>>(new Set());
@@ -78,7 +83,7 @@ export default function Stories({ stories }: { stories: Story[] }) {
 
   return (
     <>
-      <div className="stories" aria-label="Story-lər">
+      <div className="stories" aria-label={t.stories.label}>
         <ul className="stories__track">
           {stories.map((s, i) => (
             <li key={s.id} style={{ "--i": i } as React.CSSProperties}>
@@ -132,7 +137,7 @@ export default function Stories({ stories }: { stories: Story[] }) {
                 {story.cover ? <img src={story.cover} alt="" /> : story.mark}
               </span>
               <span className="viewer__name">{story.label}</span>
-              <button ref={closeBtn} type="button" className="viewer__close" onClick={close} aria-label="Bağla">
+              <button ref={closeBtn} type="button" className="viewer__close" onClick={close} aria-label={t.close}>
                 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
                   <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                 </svg>
@@ -149,7 +154,7 @@ export default function Stories({ stories }: { stories: Story[] }) {
                   {sl.cta && (
                     <a
                       className="btn btn--white"
-                      href={sl.cta.href}
+                      href={lp(lang, sl.cta.href)}
                       onClick={() => !sl.cta?.href.startsWith("http") && close()}
                       tabIndex={i === slide ? 0 : -1}
                       {...(sl.cta.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
@@ -161,8 +166,8 @@ export default function Stories({ stories }: { stories: Story[] }) {
               </div>
             ))}
 
-            <button type="button" className="viewer__tap viewer__tap--prev" onClick={prev} aria-label="Əvvəlki" />
-            <button type="button" className="viewer__tap viewer__tap--next" onClick={next} aria-label="Növbəti" />
+            <button type="button" className="viewer__tap viewer__tap--prev" onClick={prev} aria-label={t.stories.prev} />
+            <button type="button" className="viewer__tap viewer__tap--next" onClick={next} aria-label={t.stories.next} />
           </div>
         </div>
       )}

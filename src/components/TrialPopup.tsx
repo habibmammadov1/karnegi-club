@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { trial } from "@/content/site";
+import { getContent, ui } from "@/content";
+import { useLang } from "@/components/LangProvider";
 
 // Sayt açılandan bir müddət sonra yuxarıdan düşən "pulsuz sınaq dərsi" pəncərəsi.
 // Bağlanandan və ya göndəriləndən sonra eyni ziyarətdə yenidən açılmır.
@@ -23,6 +24,9 @@ function remember(value: "1" | "sent") {
 }
 
 export default function TrialPopup() {
+  const lang = useLang();
+  const { trial } = getContent(lang);
+  const t = ui[lang];
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const first = useRef<HTMLInputElement | null>(null);
@@ -36,6 +40,7 @@ export default function TrialPopup() {
       setOpen(true);
     }, now ? 400 : trial.delayMs);
     return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -62,7 +67,7 @@ export default function TrialPopup() {
     <div className="trial" role="dialog" aria-modal="true" aria-labelledby="trial-title" onClick={close}>
       <div className="trial__card" onClick={(e) => e.stopPropagation()}>
         <span className="trial__rope" aria-hidden="true" />
-        <button type="button" className="trial__close" onClick={close} aria-label="Bağla">
+        <button type="button" className="trial__close" onClick={close} aria-label={t.close}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
           </svg>
@@ -75,10 +80,10 @@ export default function TrialPopup() {
                 <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
-            <h2 id="trial-title" className="trial__title">Qeydiyyatınız alındı!</h2>
+            <h2 id="trial-title" className="trial__title">{t.trial.doneTitle}</h2>
             <p className="trial__text">{trial.doneText}</p>
             <button type="button" className="btn btn--blue" onClick={close}>
-              Bağla
+              {t.close}
             </button>
           </div>
         ) : (
@@ -99,16 +104,16 @@ export default function TrialPopup() {
             >
               <div className="trial__row">
                 <label className="field">
-                  <span>Ad</span>
+                  <span>{t.trial.firstName}</span>
                   <input ref={first} name="firstName" required autoComplete="given-name" />
                 </label>
                 <label className="field">
-                  <span>Soyad</span>
+                  <span>{t.trial.lastName}</span>
                   <input name="lastName" required autoComplete="family-name" />
                 </label>
               </div>
               <label className="field">
-                <span>Telefon</span>
+                <span>{t.trial.phone}</span>
                 <input name="phone" type="tel" required autoComplete="tel" placeholder="+994" pattern="[\d\s\+\(\)\-]{7,}" />
               </label>
               <button type="submit" className="btn btn--blue btn--wide">

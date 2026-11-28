@@ -26,17 +26,28 @@ docker compose up --build
 ## Struktur
 
 ```
-public/images/         logo, təlimçinin şəkilləri, qalereya/, musteriler/ (loqolar)
+public/images/         logo, təlimçinin şəkilləri, qalereya/, musteriler/, stories/, tedbirler/
 public/video/          ana səhifə videosu
 src/
-  app/                 səhifələr: / , /telimler, /telimler/[slug], /korporativ, /fikirler,
-                       /tedbirler, /qalereya, /videobloq, /haqqimizda, /elaqe, sitemap, robots
-  components/          Header (üst zolaq + menyu), Footer, Blocks (ortaq bloklar), HeroVideo, Events (tədbir kartları və pəncərəsi), WhatsAppButton,
-                       Stories (story baxıcısı), ContactForm, VoiceWave
-  content/site.ts      bütün məzmun: menyu, təlimlər, rəylər, story-lər, qalereya, əlaqə
+  proxy.ts             dil marşrutları: /... azərbaycanca, /ru/... rusca
+  i18n.ts              dillər, lp() (linki dilə uyğunlaşdırır), səhifə metadata-sı
+  app/[lang]/          bütün səhifələr hər iki dil üçün (layout, /, /telimler, /telimler/[slug],
+                       /korporativ, /fikirler, /tedbirler, /qalereya, /videobloq, /haqqimizda, /elaqe)
+  app/sitemap.ts       hər iki dilin ünvanları
+  components/          Header (üst zolaq, dil düyməsi, menyu), Footer, Blocks, Stories, Events,
+                       Promo, TrialPopup, ChatDemo, HeroVideo, WhatsAppButton, Motion
+  content/site.ts      azərbaycanca məzmun: menyu, təlimlər, rəylər, story-lər, tədbirlər, endirim
+  content/ru.ts        rusca məzmun (site.ts ilə eyni quruluş)
+  content/ui.ts        düymə və səhifə mətnləri hər iki dildə
+  fonts/               Gilroy (yalnız endirim bannerində)
 ```
 
-Məzmunu dəyişmək üçün `src/content/site.ts` faylını redaktə edin. Menyu `nav` massivindən qurulur. Story-lərə şəkil əlavə etmək üçün slayda `image: "/images/fayl.jpg"` (dairə üçün `cover`) yazın və faylı `public/images/` qovluğuna qoyun.
+## Dillər
+
+- Azərbaycanca ünvanlar prefikssizdir (`/telimler`), rusca `/ru` ilə başlayır (`/ru/telimler`). `/az/...` prefikssiz ünvana yönləndirilir.
+- Dil üst zolaqdakı AZ | RU düyməsi ilə dəyişir, eyni səhifənin digər dildəki versiyası açılır.
+- Mətni dəyişəndə hər iki faylı yeniləyin: məzmun `site.ts` və `ru.ts`-də, interfeys mətnləri `ui.ts`-də. Şəkillər və linklər `ru.ts`-ə `site.ts`-dən gəlir.
+- Rusca tərcümələri doğma dil daşıyıcısının yoxlaması tövsiyə olunur.
 
 ## SEO
 

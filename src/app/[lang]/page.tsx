@@ -1,12 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Stories from "@/components/Stories";
 import VoiceWave from "@/components/VoiceWave";
 import HeroVideo from "@/components/HeroVideo";
 import Promo from "@/components/Promo";
 import { ClientLogos, CtaBand, ProgramList, ReviewCards } from "@/components/Blocks";
-import { facts, heroVideo, photos, site, stories, trainer } from "@/content/site";
+import { getContent, ui } from "@/content";
+import { langFrom, lp, pageMeta } from "@/i18n";
 
-export default function Home() {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const lang = await langFrom(params);
+  return pageMeta(lang, "/", undefined, getContent(lang).site.description);
+}
+
+export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
+  const lang = await langFrom(params);
+  const { facts, heroVideo, photos, site, stories, trainer } = getContent(lang);
+  const t = ui[lang].home;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
@@ -15,7 +26,7 @@ export default function Home() {
     email: site.email,
     telephone: site.phones,
     foundingDate: String(site.founded),
-    address: { "@type": "PostalAddress", streetAddress: "Murtuza Muxtarov küç. 53", addressLocality: "Bakı", addressCountry: "AZ" },
+    address: { "@type": "PostalAddress", streetAddress: site.address, addressLocality: lang === "ru" ? "Баку" : "Bakı", addressCountry: "AZ" },
     sameAs: Object.values(site.social),
     founder: { "@type": "Person", name: trainer.name },
   };
@@ -34,31 +45,30 @@ export default function Home() {
         <div className="hero__text">
           <p className="hero__eyebrow">
             <span aria-hidden="true" />
-            Natiqlik və şəxsi inkişaf təlimləri · {site.founded}-ci ildən
+            {t.eyebrow(site.founded)}
           </p>
           <h1 className="hero__title">
             <span className="hero__line">
-              <span>Danış ki,</span>
+              <span>{t.title1}</span>
             </span>{" "}
             <span className="hero__line">
-              <em>eşitsinlər.</em>
+              <em>{t.title2}</em>
             </span>
           </h1>
-          <p className="hero__lead">
-            Karnegi Klub insanlara auditoriya qarşısında sərbəst danışmağı, inamla ünsiyyət qurmağı və öz potensialını üzə
-            çıxarmağı öyrədir.
-          </p>
+          <p className="hero__lead">{t.lead}</p>
           <div className="hero__actions">
-            <Link href="/elaqe#muraciet" className="btn btn--blue">
-              Təlimə yazıl
+            <Link href={lp(lang, "/elaqe#muraciet")} className="btn btn--blue">
+              {t.apply}
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </Link>
-            <Link href="/telimler" className="btn btn--ghost">Təlimlərə bax</Link>
+            <Link href={lp(lang, "/telimler")} className="btn btn--ghost">
+              {t.programs}
+            </Link>
           </div>
           <p className="hero__note">
-            Sualınız var? <a href={`tel:${site.phones[0].replace(/ /g, "")}`}>{site.phones[0]}</a>
+            {t.question} <a href={`tel:${site.phones[0].replace(/ /g, "")}`}>{site.phones[0]}</a>
           </p>
         </div>
         <div className="hero__visual">
@@ -68,16 +78,16 @@ export default function Home() {
             <VoiceWave />
             <p className="hero__name">
               <strong>{trainer.name}</strong>
-              <span>Təlimçi, NLP-Master</span>
+              <span>{t.trainerRole}</span>
             </p>
           </div>
           <p className="hero__badge">
             <strong>80%</strong>
-            <span>təcrübə</span>
+            <span>{t.badge}</span>
           </p>
           <figure className="hero__quote">
-            <blockquote>Qorxularımızın nə qədər boş olduğunu burada öyrəndik.</blockquote>
-            <figcaption>Səməndər Səfərli, məzun</figcaption>
+            <blockquote>{t.quote}</blockquote>
+            <figcaption>{t.quoteBy}</figcaption>
           </figure>
         </div>
         <dl className="facts">
@@ -96,19 +106,23 @@ export default function Home() {
 
       <section className="section wrap">
         <div className="section__head">
-          <h2 className="h2">Təlimlər</h2>
-          <Link href="/telimler" className="more">Bütün təlimlər</Link>
+          <h2 className="h2">{t.programsTitle}</h2>
+          <Link href={lp(lang, "/telimler")} className="more">
+            {t.allPrograms}
+          </Link>
         </div>
-        <ProgramList />
+        <ProgramList lang={lang} />
       </section>
 
       <section className="section wrap">
         <div className="tband">
           <div>
-            <p className="tband__k">Təlimçi</p>
+            <p className="tband__k">{t.trainerKicker}</p>
             <h2 className="h2">{trainer.name}</h2>
             <p className="trainer__role">{trainer.role}</p>
-            <Link href="/haqqimizda" className="btn btn--blue trainer__more">Haqqımızda</Link>
+            <Link href={lp(lang, "/haqqimizda")} className="btn btn--blue trainer__more">
+              {t.about}
+            </Link>
           </div>
           <dl className="tband__nums">
             {trainer.numbers.map((n) => (
@@ -123,15 +137,17 @@ export default function Home() {
 
       <section className="section wrap">
         <div className="section__head">
-          <h2 className="h2">Məzunlar nə deyir</h2>
-          <Link href="/fikirler" className="more">Bütün fikirlər</Link>
+          <h2 className="h2">{t.reviewsTitle}</h2>
+          <Link href={lp(lang, "/fikirler")} className="more">
+            {t.allReviews}
+          </Link>
         </div>
-        <ReviewCards limit={3} />
+        <ReviewCards lang={lang} limit={3} />
       </section>
 
-      <ClientLogos />
+      <ClientLogos lang={lang} />
 
-      <CtaBand />
+      <CtaBand lang={lang} />
     </>
   );
 }

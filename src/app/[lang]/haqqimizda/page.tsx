@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 import { ClientLogos, CtaBand, PageHero } from "@/components/Blocks";
-import { about, facts, photos, trainer } from "@/content/site";
+import { getContent, ui } from "@/content";
+import { langFrom, pageMeta } from "@/i18n";
 
-export const metadata: Metadata = {
-  title: "Haqqımızda",
-  description: "Karnegi Klub Treninq Mərkəzi 2011-ci ildə Dr. Nəcəf Allahverdiyev tərəfindən təsis edilib. Mərkəz və təlimçi haqqında.",
-  alternates: { canonical: "/haqqimizda" },
-};
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const lang = await langFrom(params);
+  const t = ui[lang].pages.about;
+  return pageMeta(lang, "/haqqimizda", t.title, t.meta);
+}
 
-export default function AboutPage() {
+export default async function AboutPage({ params }: { params: Promise<{ lang: string }> }) {
+  const lang = await langFrom(params);
+  const { about, facts, photos, trainer } = getContent(lang);
+  const t = ui[lang].pages.about;
   return (
     <>
-      <PageHero title="Haqqımızda" lead="2011-ci ildən natiqlik, ünsiyyət və şəxsi inkişaf təlimləri." />
+      <PageHero lang={lang} title={t.title} lead={t.lead} />
 
       <section className="wrap section section--tight about">
         <div className="about__text">
@@ -57,18 +61,18 @@ export default function AboutPage() {
         <ul className="duo">
           <li>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photos.stage} alt="Dr. Nəcəf Allahverdiyev səhnədə çıxış edir" width={600} height={400} loading="lazy" />
+            <img src={photos.stage} alt={`${trainer.name} ${t.stageAlt}`} width={600} height={400} loading="lazy" />
           </li>
           <li>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photos.heart} alt="Dr. Nəcəf Allahverdiyev" width={600} height={400} loading="lazy" />
+            <img src={photos.heart} alt={trainer.name} width={600} height={400} loading="lazy" />
           </li>
         </ul>
       </section>
 
-      <ClientLogos title="Bizə etibar edənlər" />
+      <ClientLogos lang={lang} title={ui[lang].blocks.trustTitle} />
 
-      <CtaBand />
+      <CtaBand lang={lang} />
     </>
   );
 }

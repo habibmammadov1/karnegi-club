@@ -1,46 +1,49 @@
 import Link from "next/link";
-import { nav, programs, site } from "@/content/site";
+import { getContent, ui } from "@/content";
+import { lp, type Lang } from "@/i18n";
 import SocialIcon, { socialLabels, type SocialName } from "@/components/SocialIcon";
 
-export default function Footer() {
+export default function Footer({ lang }: { lang: Lang }) {
+  const { nav, programs, site } = getContent(lang);
+  const t = ui[lang];
   return (
     <footer className="footer">
       <div className="wrap footer__grid">
         <div>
-          <Link href="/" className="footer__logo" aria-label="Karnegi Klub, əsas səhifə">
+          <Link href={lp(lang, "/")} className="footer__logo" aria-label={t.homeAria}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/logo.png" alt="Karnegi Klub" width={224} height={70} loading="lazy" />
           </Link>
-          <p className="footer__note">Natiqlik, ünsiyyət və şəxsi inkişaf təlimləri. 2011-ci ildən.</p>
+          <p className="footer__note">{t.footer.note}</p>
         </div>
         <div>
-          <p className="footer__h">Təlimlər</p>
+          <p className="footer__h">{t.footer.programs}</p>
           <ul>
             {programs.map((p) => (
               <li key={p.slug}>
-                <Link href={`/telimler/${p.slug}`}>{p.title}</Link>
+                <Link href={lp(lang, `/telimler/${p.slug}`)}>{p.title}</Link>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <p className="footer__h">Səhifələr</p>
+          <p className="footer__h">{t.footer.pages}</p>
           <ul>
             {nav
               .filter((n) => n.href !== "/" && n.href !== "/telimler")
               .flatMap((n) => [n, ...(n.children?.flatMap((g) => g.links) ?? [])])
               .map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href}>{n.label}</Link>
+                  <Link href={lp(lang, n.href)}>{n.label}</Link>
                 </li>
               ))}
             <li>
-              <Link href="/korporativ">Korporativ təlimlər</Link>
+              <Link href={lp(lang, "/korporativ")}>{t.footer.corporate}</Link>
             </li>
           </ul>
         </div>
         <div>
-          <p className="footer__h">Əlaqə</p>
+          <p className="footer__h">{t.footer.contact}</p>
           <ul>
             <li>
               <a href={`tel:${site.phones[0].replace(/\s/g, "")}`}>{site.phones[0]}</a>

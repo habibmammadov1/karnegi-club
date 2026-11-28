@@ -1,64 +1,87 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { programs, promo, site } from "@/content/site";
+import { getContent, type Content } from "@/content";
+import { useLang } from "@/components/LangProvider";
+import { lp, type Lang } from "@/i18n";
 
 // DEMO: süni intellekt köməkçisinin görünüşü. Cavablar hələlik açar sözlərə görə hazır mətnlərdir,
 // heç bir xidmətə qoşulmayıb.
 
 type Msg = { from: "bot" | "user"; text: string; link?: { label: string; href: string } };
 
-const QUICK = ["Hansı təlimlər var?", "Qiymət nə qədərdir?", "Endirim var?", "Ünvan haradadır?"];
+const TEXT = {
+  az: {
+    hello: "Salam! Mən Karnegi Klubun köməkçisiyəm. Təlimlər, qiymətlər və qeydiyyat barədə sual verə bilərsiniz.",
+    quick: ["Hansı təlimlər var?", "Qiymət nə qədərdir?", "Endirim var?", "Ünvan haradadır?"],
+    open: "Köməkçi ilə danış",
+    close: "Köməkçini bağla",
+    name: "Karnegi köməkçisi",
+    status: "Onlayn · adətən dərhal cavab verir",
+    typing: "Yazır",
+    placeholder: "Sualınızı yazın…",
+    input: "Sualınız",
+    send: "Göndər",
+    note: "Demo versiya: cavablar nümunədir.",
+  },
+  ru: {
+    hello: "Здравствуйте! Я помощник Karnegi Klub. Спросите меня о тренингах, ценах и записи.",
+    quick: ["Какие есть тренинги?", "Сколько стоит?", "Есть скидка?", "Где вы находитесь?"],
+    open: "Написать помощнику",
+    close: "Закрыть помощника",
+    name: "Помощник Karnegi",
+    status: "Онлайн · обычно отвечает сразу",
+    typing: "Печатает",
+    placeholder: "Напишите вопрос…",
+    input: "Ваш вопрос",
+    send: "Отправить",
+    note: "Демо-версия: ответы приведены для примера.",
+  },
+};
 
-function reply(q: string): Msg {
-  const t = q.toLocaleLowerCase("az");
-  const has = (...w: string[]) => w.some((x) => t.includes(x));
+type Rule = { keys: string[]; answer: (c: Content, lang: Lang) => Omit<Msg, "from"> };
 
-  if (has("endirim", "kampaniya", "aksiya"))
-    return { from: "bot", text: `${promo.title}. ${promo.text}`, link: { label: "Endirimlə yazıl", href: promo.primary.href } };
-  if (has("qiymət", "neçəyə", "pul", "ödəniş", "dəyər"))
-    return {
-      from: "bot",
-      text: `Qiymət təlimə və formata (qrup, fərdi, korporativ) görə dəyişir. Hazırda ${promo.title.toLocaleLowerCase("az")}. Dəqiq məbləği komandamız sizə zəng edib deyəcək.`,
-      link: { label: "Müraciət et", href: "/elaqe#muraciet" },
-    };
-  if (has("ünvan", "harada", "yer", "ofis"))
-    return { from: "bot", text: `Ofisimiz: ${site.address}.`, link: { label: "Xəritədə bax", href: "/elaqe" } };
-  if (has("telefon", "nömrə", "zəng", "əlaqə", "whatsapp"))
-    return { from: "bot", text: `Bizə ${site.phones[0]} nömrəsi ilə zəng edə və ya WhatsApp-da yaza bilərsiniz.` };
-  if (has("korporativ", "şirkət", "komanda", "işçi"))
-    return {
-      from: "bot",
-      text: "Şirkətlər üçün ünsiyyət, təqdimat, satış və motivasiya təlimləri keçiririk. Proqramı komandanızın ehtiyacına görə qururuq.",
-      link: { label: "Korporativ təlimlər", href: "/korporativ" },
-    };
-  if (has("natiq", "çıxış", "həyəcan", "qorx", "danış"))
-    return {
-      from: "bot",
-      text: `“Xarizmatik Natiq” məhz bunun üçündür: ${programs[0].duration ?? ""}, 80% təcrübə. Auditoriya qarşısında həyəcanı idarə etməyi və inamla danışmağı öyrənirsiniz.`,
-      link: { label: "Təlim haqqında", href: `/telimler/${programs[0].slug}` },
-    };
-  if (has("təlim", "kurs", "proqram", "treninq"))
-    return {
-      from: "bot",
-      text: `Açıq təlimlərimiz: ${programs.map((p) => p.title).join(", ")}. Hansı sizə maraqlıdır?`,
-      link: { label: "Bütün təlimlər", href: "/telimler" },
-    };
-  if (has("salam", "hello", "hi"))
-    return { from: "bot", text: "Salam! Təlimlər, qiymətlər və ya qeydiyyat barədə nə bilmək istərdiniz?" };
+// Açar sözlər hər iki dildə yoxlanır: istifadəçi rus səhifəsində azərbaycanca yazsa da cavab alır
+const RULES: Record<Lang, Rule[]> = {
+  az: [
+    { keys: ["endirim", "kampaniya", "aksiya", "скидк", "акци"], answer: (c, l) => ({ text: `${c.promo.title}. ${c.promo.text}`, link: { label: c.promo.primary.label, href: lp(l, c.promo.primary.href) } }) },
+    { keys: ["qiymət", "neçəyə", "pul", "ödəniş", "dəyər", "цен", "стоим", "сколько"], answer: (c, l) => ({ text: `Qiymət təlimə və formata (qrup, fərdi, korporativ) görə dəyişir. Hazırda ${c.promo.title.toLocaleLowerCase("az")}. Dəqiq məbləği komandamız sizə zəng edib deyəcək.`, link: { label: "Müraciət et", href: lp(l, "/elaqe#muraciet") } }) },
+    { keys: ["ünvan", "harada", "yer", "ofis", "адрес", "где"], answer: (c, l) => ({ text: `Ofisimiz: ${c.site.address}.`, link: { label: "Xəritədə bax", href: lp(l, "/elaqe") } }) },
+    { keys: ["telefon", "nömrə", "zəng", "əlaqə", "whatsapp", "номер", "звон"], answer: (c) => ({ text: `Bizə ${c.site.phones[0]} nömrəsi ilə zəng edə və ya WhatsApp-da yaza bilərsiniz.` }) },
+    { keys: ["korporativ", "şirkət", "komanda", "işçi", "корпорат", "компани"], answer: (_c, l) => ({ text: "Şirkətlər üçün ünsiyyət, təqdimat, satış və motivasiya təlimləri keçiririk. Proqramı komandanızın ehtiyacına görə qururuq.", link: { label: "Korporativ təlimlər", href: lp(l, "/korporativ") } }) },
+    { keys: ["natiq", "çıxış", "həyəcan", "qorx", "danış", "оратор", "выступ"], answer: (c, l) => ({ text: `“${c.programs[0].title}” məhz bunun üçündür: ${c.programs[0].duration ?? ""}, 80% təcrübə. Auditoriya qarşısında həyəcanı idarə etməyi və inamla danışmağı öyrənirsiniz.`, link: { label: "Təlim haqqında", href: lp(l, `/telimler/${c.programs[0].slug}`) } }) },
+    { keys: ["təlim", "kurs", "proqram", "treninq", "тренинг", "курс"], answer: (c, l) => ({ text: `Açıq təlimlərimiz: ${c.programs.map((p) => p.title).join(", ")}. Hansı sizə maraqlıdır?`, link: { label: "Bütün təlimlər", href: lp(l, "/telimler") } }) },
+    { keys: ["salam", "hello", "hi", "привет", "здравств"], answer: () => ({ text: "Salam! Təlimlər, qiymətlər və ya qeydiyyat barədə nə bilmək istərdiniz?" }) },
+  ],
+  ru: [
+    { keys: ["скидк", "акци", "endirim", "kampaniya"], answer: (c, l) => ({ text: `${c.promo.title}. ${c.promo.text}`, link: { label: c.promo.primary.label, href: lp(l, c.promo.primary.href) } }) },
+    { keys: ["цен", "стоим", "сколько", "оплат", "qiymət", "neçəyə"], answer: (c, l) => ({ text: `Стоимость зависит от тренинга и формата (группа, индивидуально, корпоративно). Сейчас действует ${c.promo.title.toLocaleLowerCase("ru")}. Точную сумму вам сообщит наша команда по телефону.`, link: { label: "Оставить заявку", href: lp(l, "/elaqe#muraciet") } }) },
+    { keys: ["адрес", "где", "офис", "наход", "ünvan", "harada"], answer: (c, l) => ({ text: `Наш офис: ${c.site.address}.`, link: { label: "Посмотреть на карте", href: lp(l, "/elaqe") } }) },
+    { keys: ["телефон", "номер", "звон", "связ", "whatsapp", "telefon", "nömrə"], answer: (c) => ({ text: `Позвоните нам по номеру ${c.site.phones[0]} или напишите в WhatsApp.` }) },
+    { keys: ["корпорат", "компани", "команд", "сотрудник", "korporativ", "şirkət"], answer: (_c, l) => ({ text: "Проводим для компаний тренинги общения, презентации, продаж и мотивации. Программу строим под задачи вашей команды.", link: { label: "Корпоративные тренинги", href: lp(l, "/korporativ") } }) },
+    { keys: ["оратор", "выступ", "волн", "страх", "говор", "natiq", "çıxış"], answer: (c, l) => ({ text: `«${c.programs[0].title}» создан именно для этого: ${c.programs[0].duration ?? ""}, 80% практики. Вы научитесь управлять волнением и уверенно говорить перед аудиторией.`, link: { label: "О тренинге", href: lp(l, `/telimler/${c.programs[0].slug}`) } }) },
+    { keys: ["тренинг", "курс", "программ", "обучен", "təlim", "kurs"], answer: (c, l) => ({ text: `Наши открытые тренинги: ${c.programs.map((p) => p.title).join(", ")}. Какой вас интересует?`, link: { label: "Все тренинги", href: lp(l, "/telimler") } }) },
+    { keys: ["привет", "здравств", "добрый", "salam", "hello", "hi"], answer: () => ({ text: "Здравствуйте! Что вы хотели бы узнать о тренингах, ценах или записи?" }) },
+  ],
+};
 
-  return {
-    from: "bot",
-    text: "Bu sualı komandamıza ötürə bilərəm. Tez cavab üçün WhatsApp-da yazın və ya müraciət formunu doldurun.",
-    link: { label: "Müraciət et", href: "/elaqe#muraciet" },
-  };
+const FALLBACK: Record<Lang, (l: Lang) => Omit<Msg, "from">> = {
+  az: (l) => ({ text: "Bu sualı komandamıza ötürə bilərəm. Tez cavab üçün WhatsApp-da yazın və ya müraciət formunu doldurun.", link: { label: "Müraciət et", href: lp(l, "/elaqe#muraciet") } }),
+  ru: (l) => ({ text: "Я могу передать этот вопрос нашей команде. Для быстрого ответа напишите в WhatsApp или заполните форму заявки.", link: { label: "Оставить заявку", href: lp(l, "/elaqe#muraciet") } }),
+};
+
+function reply(q: string, lang: Lang): Msg {
+  const t = q.toLocaleLowerCase(lang);
+  const c = getContent(lang);
+  const rule = RULES[lang].find((r) => r.keys.some((k) => t.includes(k)));
+  return { from: "bot", ...(rule ? rule.answer(c, lang) : FALLBACK[lang](lang)) };
 }
 
 export default function ChatDemo() {
+  const lang = useLang();
+  const tx = TEXT[lang];
   const [open, setOpen] = useState(false);
-  const [msgs, setMsgs] = useState<Msg[]>([
-    { from: "bot", text: "Salam! Mən Karnegi Klubun köməkçisiyəm. Təlimlər, qiymətlər və qeydiyyat barədə sual verə bilərsiniz." },
-  ]);
+  const [msgs, setMsgs] = useState<Msg[]>([{ from: "bot", text: tx.hello }]);
   const [typing, setTyping] = useState(false);
   const [text, setText] = useState("");
   const list = useRef<HTMLDivElement | null>(null);
@@ -83,7 +106,7 @@ export default function ChatDemo() {
     setText("");
     setTyping(true);
     window.setTimeout(() => {
-      setMsgs((m) => [...m, reply(v)]);
+      setMsgs((m) => [...m, reply(v, lang)]);
       setTyping(false);
     }, 900);
   };
@@ -96,7 +119,7 @@ export default function ChatDemo() {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls="chat-panel"
-        aria-label={open ? "Köməkçini bağla" : "Köməkçi ilə danış"}
+        aria-label={open ? tx.close : tx.open}
       >
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
           {open ? (
@@ -115,15 +138,15 @@ export default function ChatDemo() {
       </button>
 
       {open && (
-        <div id="chat-panel" className="chat" role="dialog" aria-label="Karnegi köməkçisi">
+        <div id="chat-panel" className="chat" role="dialog" aria-label={tx.name}>
           <div className="chat__head">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icon.png" alt="" width={40} height={40} />
             <div>
               <p className="chat__name">
-                Karnegi köməkçisi <span>Demo</span>
+                {tx.name} <span>Demo</span>
               </p>
-              <p className="chat__status">Onlayn · adətən dərhal cavab verir</p>
+              <p className="chat__status">{tx.status}</p>
             </div>
           </div>
 
@@ -139,7 +162,7 @@ export default function ChatDemo() {
               </div>
             ))}
             {typing && (
-              <div className="chat__msg chat__msg--bot chat__typing" aria-label="Yazır">
+              <div className="chat__msg chat__msg--bot chat__typing" aria-label={tx.typing}>
                 <span />
                 <span />
                 <span />
@@ -149,7 +172,7 @@ export default function ChatDemo() {
 
           {msgs.length < 3 && (
             <div className="chat__quick">
-              {QUICK.map((q) => (
+              {tx.quick.map((q) => (
                 <button key={q} type="button" onClick={() => send(q)}>
                   {q}
                 </button>
@@ -164,14 +187,14 @@ export default function ChatDemo() {
               send(text);
             }}
           >
-            <input ref={input} value={text} onChange={(e) => setText(e.target.value)} placeholder="Sualınızı yazın…" aria-label="Sualınız" />
-            <button type="submit" aria-label="Göndər" disabled={!text.trim() || typing}>
+            <input ref={input} value={text} onChange={(e) => setText(e.target.value)} placeholder={tx.placeholder} aria-label={tx.input} />
+            <button type="submit" aria-label={tx.send} disabled={!text.trim() || typing}>
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                 <path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="currentColor" />
               </svg>
             </button>
           </form>
-          <p className="chat__note">Demo versiya: cavablar nümunədir.</p>
+          <p className="chat__note">{tx.note}</p>
         </div>
       )}
     </>

@@ -1,17 +1,18 @@
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
-import { clientLogos, programs, reviews, site } from "@/content/site";
+import { getContent, ui } from "@/content";
+import { lp, type Lang } from "@/i18n";
 
 // Daxili səhifələrin başlıq hissəsi
-export function PageHero({ title, lead, crumbs = [] }: { title: string; lead?: string; crumbs?: { label: string; href: string }[] }) {
+export function PageHero({ lang, title, lead, crumbs = [] }: { lang: Lang; title: string; lead?: string; crumbs?: { label: string; href: string }[] }) {
   return (
     <section className="wrap phero">
-      <nav className="crumbs" aria-label="Səhifə yolu">
-        <Link href="/">Əsas səhifə</Link>
+      <nav className="crumbs" aria-label={ui[lang].crumbs}>
+        <Link href={lp(lang, "/")}>{ui[lang].homeLabel}</Link>
         {crumbs.map((c) => (
           <span key={c.href}>
             {" / "}
-            <Link href={c.href}>{c.label}</Link>
+            <Link href={lp(lang, c.href)}>{c.label}</Link>
           </span>
         ))}
       </nav>
@@ -21,15 +22,16 @@ export function PageHero({ title, lead, crumbs = [] }: { title: string; lead?: s
   );
 }
 
-export function ProgramList() {
+export function ProgramList({ lang }: { lang: Lang }) {
+  const { programs } = getContent(lang);
   return (
     <ol className="programs">
       {programs.map((p) => (
         <li key={p.slug}>
-          <Link href={`/telimler/${p.slug}`} className="program">
+          <Link href={lp(lang, `/telimler/${p.slug}`)} className="program">
             <span className="program__title">{p.title}</span>
             <span className="program__short">{p.short}</span>
-            <span className="program__meta">{p.duration ?? "Qrup və fərdi"}</span>
+            <span className="program__meta">{p.duration ?? ui[lang].blocks.groupAndPersonal}</span>
             <span className="program__go" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22">
                 <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -42,7 +44,8 @@ export function ProgramList() {
   );
 }
 
-export function ReviewCards({ limit }: { limit?: number }) {
+export function ReviewCards({ lang, limit }: { lang: Lang; limit?: number }) {
+  const { reviews } = getContent(lang);
   return (
     <ul className="rgrid">
       {reviews.slice(0, limit).map((r) => (
@@ -59,7 +62,8 @@ export function ReviewCards({ limit }: { limit?: number }) {
 }
 
 // Müraciət formu olan blok
-export function Apply({ title, text }: { title: string; text: string }) {
+export function Apply({ lang, title, text }: { lang: Lang; title: string; text: string }) {
+  const { site } = getContent(lang);
   return (
     <section id="muraciet" className="section wrap apply">
       <div className="apply__text">
@@ -80,16 +84,17 @@ export function Apply({ title, text }: { title: string; text: string }) {
 }
 
 // Səhifələrin sonundakı çağırış zolağı
-export function CtaBand({ title = "Növbəti qrupa yazılın", text = "Təlim cədvəli və qiymət barədə sizə zəng edək." }: { title?: string; text?: string }) {
+export function CtaBand({ lang, title, text }: { lang: Lang; title?: string; text?: string }) {
+  const t = ui[lang].blocks;
   return (
     <section className="wrap">
       <div className="cta">
         <div>
-          <h2 className="h2 h2--white">{title}</h2>
-          <p>{text}</p>
+          <h2 className="h2 h2--white">{title ?? t.ctaTitle}</h2>
+          <p>{text ?? t.ctaText}</p>
         </div>
-        <Link href="/elaqe#muraciet" className="btn btn--white">
-          Müraciət et
+        <Link href={lp(lang, "/elaqe#muraciet")} className="btn btn--white">
+          {t.ctaButton}
         </Link>
       </div>
     </section>
@@ -97,12 +102,14 @@ export function CtaBand({ title = "Növbəti qrupa yazılın", text = "Təlim c�
 }
 
 // Müştəri loqoları
-export function ClientLogos({ title = "Müştərilərimiz" }: { title?: string }) {
+export function ClientLogos({ lang, title }: { lang: Lang; title?: string }) {
+  const { clientLogos } = getContent(lang);
+  const t = ui[lang].blocks;
   return (
     <section className="section wrap">
       <div className="section__head">
-        <h2 className="h2">{title}</h2>
-        <p className="section__lead">Təlimlərimizdən faydalanan şirkət və təşkilatlar.</p>
+        <h2 className="h2">{title ?? t.clientsTitle}</h2>
+        <p className="section__lead">{t.clientsLead}</p>
       </div>
       {/* Karusel: siyahı iki dəfə göstərilir ki, hərəkət fasiləsiz olsun */}
       <div className="logos">
@@ -112,7 +119,7 @@ export function ClientLogos({ title = "Müştərilərimiz" }: { title?: string }
               {clientLogos.map((c) => (
                 <li key={c.src}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.src} alt={copy === 0 ? c.name || "Müştəri loqosu" : ""} loading="lazy" />
+                  <img src={c.src} alt={copy === 0 ? c.name || t.clientLogo : ""} loading="lazy" />
                 </li>
               ))}
             </ul>

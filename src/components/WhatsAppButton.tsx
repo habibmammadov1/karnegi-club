@@ -1,10 +1,15 @@
-import { site } from "@/content/site";
+"use client";
 
-// Aşağı sağ küncdəki WhatsApp düyməsi: hazır mesajla söhbəti açır
+import { getContent, ui } from "@/content";
+import { useLang } from "@/components/LangProvider";
+
+// Aşağı sağ küncdəki WhatsApp düyməsi: hazır mesajla (seçilmiş dildə) söhbəti açır
 export default function WhatsAppButton() {
+  const lang = useLang();
+  const { site } = getContent(lang);
   const href = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(site.whatsapp.message)}`;
   return (
-    <a className="wa" href={href} target="_blank" rel="noopener" aria-label="WhatsApp ilə yazın">
+    <a className="wa" href={href} target="_blank" rel="noopener" aria-label={ui[lang].whatsapp}>
       <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
         <path
           fill="currentColor"

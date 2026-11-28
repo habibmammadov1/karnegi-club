@@ -2,35 +2,38 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ContactForm from "@/components/ContactForm";
-import { programs, site } from "@/content/site";
+import { az, getContent, ui } from "@/content";
+import { langFrom, lp, pageMeta } from "@/i18n";
 
+type Params = Promise<{ lang: string; slug: string }>;
+
+// Slug-lar hər iki dildə eynidir
 export function generateStaticParams() {
-  return programs.map((p) => ({ slug: p.slug }));
+  return az.programs.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const p = programs.find((x) => x.slug === slug);
+  const lang = await langFrom(params);
+  const p = getContent(lang).programs.find((x) => x.slug === slug);
   if (!p) return {};
-  return {
-    title: `${p.title} təlimi`,
-    description: p.lead,
-    alternates: { canonical: `/telimler/${p.slug}` },
-    openGraph: { title: `${p.title} təlimi | Karnegi Klub`, description: p.lead },
-  };
+  return pageMeta(lang, `/telimler/${p.slug}`, ui[lang].pages.program.metaTitle(p.title), p.lead);
 }
 
-export default async function ProgramPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ProgramPage({ params }: { params: Params }) {
   const { slug } = await params;
+  const lang = await langFrom(params);
+  const { programs, site } = getContent(lang);
   const p = programs.find((x) => x.slug === slug);
   if (!p) notFound();
+  const t = ui[lang].pages.program;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Course",
     name: p.title,
     description: p.lead,
-    inLanguage: "az",
+    inLanguage: lang,
     provider: { "@type": "Organization", name: site.legalName, url: site.url },
   };
 
@@ -38,8 +41,8 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="wrap phero">
-        <nav className="crumbs" aria-label="Səhifə yolu">
-          <Link href="/">Əsas səhifə</Link> / <Link href="/telimler">Təlimlər</Link>
+        <nav className="crumbs" aria-label={ui[lang].crumbs}>
+          <Link href={lp(lang, "/")}>{ui[lang].homeLabel}</Link> / <Link href={lp(lang, "/telimler")}>{ui[lang].pages.programs.title}</Link>
         </nav>
         <h1 className="phero__title">{p.title}</h1>
         <p className="phero__lead">{p.lead}</p>
@@ -48,7 +51,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
 
       <section className="wrap section pgrid">
         <div>
-          <h2 className="h3">Kimlər üçündür</h2>
+          <h2 className="h3">{t.forWhom}</h2>
           <ul className="ticks">
             {p.audience.map((a) => (
               <li key={a}>{a}</li>
@@ -56,7 +59,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
           </ul>
         </div>
         <div>
-          <h2 className="h3">Nə qazanacaqsınız</h2>
+          <h2 className="h3">{t.gains}</h2>
           <ul className="ticks">
             {p.goals.map((g) => (
               <li key={g}>{g}</li>
@@ -67,11 +70,11 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
 
       {p.outline && (
         <section className="wrap section">
-          <h2 className="h2">Proqram</h2>
+          <h2 className="h2">{t.outline}</h2>
           <ol className="outline">
             {p.outline.map((o, i) => (
               <li key={o.title} className="outline__day">
-                <span className="outline__n">{i + 1}-ci dərs</span>
+                <span className="outline__n">{t.lesson(i + 1)}</span>
                 <h3 className="outline__t">{o.title}</h3>
                 <ul>
                   {o.points.map((pt) => (
@@ -86,8 +89,8 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
 
       <section id="muraciet" className="section wrap apply">
         <div className="apply__text">
-          <h2 className="h2">“{p.title}” təliminə yazılın</h2>
-          <p>Növbəti qrupun tarixi və qiyməti barədə sizə zəng edək.</p>
+          <h2 className="h2">{t.applyTitle(p.title)}</h2>
+          <p>{t.applyText}</p>
         </div>
         <ContactForm />
       </section>

@@ -13,6 +13,8 @@ export const site = {
   // WhatsApp düyməsi: nömrə beynəlxalq formatda, "+" və boşluqsuz
   whatsapp: { number: "994554441400", message: "Salam, təlimlərlə maraqlanıram" },
   address: "Bakı ş., Murtuza Muxtarov küç. 53",
+  // Xəritə tətbiqlərində axtarılan ünvan (Google Maps və Waze düymələri)
+  mapQuery: "Murtuza Muxtarov 53, Bakı",
   social: {
     instagram: "https://www.instagram.com/karnegi_klub/",
     facebook: "https://www.facebook.com/KarnegiKlub",

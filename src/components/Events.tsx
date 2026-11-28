@@ -2,10 +2,14 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { events, type EventItem } from "@/content/site";
+import type { EventItem } from "@/content/site";
+import { getContent, ui } from "@/content";
+import { useLang } from "@/components/LangProvider";
+import { stripLang } from "@/i18n";
 
 // Tədbir pəncərəsi: şəkil, məlumat və keçid linki
 function EventModal({ event, onClose }: { event: EventItem; onClose: () => void }) {
+  const t = ui[useLang()];
   const closeBtn = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -22,29 +26,29 @@ function EventModal({ event, onClose }: { event: EventItem; onClose: () => void 
   return (
     <div className="emodal" role="dialog" aria-modal="true" aria-label={event.title} onClick={onClose}>
       <div className="emodal__card" onClick={(e) => e.stopPropagation()}>
-        <button ref={closeBtn} type="button" className="emodal__close" onClick={onClose} aria-label="Bağla">
+        <button ref={closeBtn} type="button" className="emodal__close" onClick={onClose} aria-label={t.close}>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           </svg>
         </button>
         <div className="emodal__media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={event.image} alt={`${event.title} afişası`} />
+          <img src={event.image} alt={t.events.poster(event.title)} />
         </div>
         <div className="emodal__body">
           <p className="emodal__kind">{event.kind}</p>
           <h2 className="emodal__title">{event.title}</h2>
           <dl className="emodal__meta">
             <div>
-              <dt>Tarix</dt>
+              <dt>{t.events.date}</dt>
               <dd>{event.date}</dd>
             </div>
             <div>
-              <dt>Saat</dt>
+              <dt>{t.events.time}</dt>
               <dd>{event.time}</dd>
             </div>
             <div>
-              <dt>Məkan</dt>
+              <dt>{t.events.place}</dt>
               <dd>{event.place}</dd>
             </div>
           </dl>
@@ -89,7 +93,10 @@ function useEventModal() {
 
 // Ekranın sağ tərəfində dayanan tədbir kartları
 export function EventsFloat() {
-  const pathname = usePathname();
+  const lang = useLang();
+  const { events } = getContent(lang);
+  const t = ui[lang].events;
+  const pathname = stripLang(usePathname());
   const [hidden, setHidden] = useState(false);
   const { show, modal } = useEventModal();
 
@@ -100,13 +107,13 @@ export function EventsFloat() {
     <>
       {hidden ? (
         <button type="button" className="efloat__reopen" onClick={() => setHidden(false)}>
-          Tədbirlər <span>{events.length}</span>
+          {t.reopen} <span>{events.length}</span>
         </button>
       ) : (
-        <aside className="efloat" aria-label="Yaxınlaşan tədbirlər">
+        <aside className="efloat" aria-label={t.upcoming}>
           <div className="efloat__head">
-            <p>Yaxınlaşan tədbirlər</p>
-            <button type="button" onClick={() => setHidden(true)} aria-label="Tədbir kartlarını gizlət">
+            <p>{t.upcoming}</p>
+            <button type="button" onClick={() => setHidden(true)} aria-label={t.hide}>
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" />
               </svg>
@@ -137,6 +144,9 @@ export function EventsFloat() {
 
 // Tədbirlər səhifəsindəki böyük kartlar
 export function EventsGrid() {
+  const lang = useLang();
+  const { events } = getContent(lang);
+  const t = ui[lang].events;
   const { show, modal } = useEventModal();
   return (
     <>
@@ -154,7 +164,7 @@ export function EventsGrid() {
                 </span>
                 <span className="etile__title">{e.title}</span>
                 <span className="etile__place">{e.place}</span>
-                <span className="more">Ətraflı</span>
+                <span className="more">{t.more}</span>
               </span>
             </button>
           </li>

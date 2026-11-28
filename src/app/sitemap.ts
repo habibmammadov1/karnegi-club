@@ -1,14 +1,21 @@
 import type { MetadataRoute } from "next";
-import { programs, site } from "@/content/site";
+import { az } from "@/content";
+import { lp } from "@/i18n";
 
+// Hər səhifə hər iki dildə; hər ünvan digər dildəki versiyasını göstərir
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: site.url, changeFrequency: "weekly", priority: 1 },
-    ...["telimler", "korporativ", "fikirler", "tedbirler", "qalereya", "videobloq", "haqqimizda", "elaqe"].map((path) => ({
-      url: `${site.url}/${path}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-    ...programs.map((p) => ({ url: `${site.url}/telimler/${p.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
+  const { site, programs } = az;
+  const paths: { path: string; priority: number; freq: "weekly" | "monthly" }[] = [
+    { path: "/", priority: 1, freq: "weekly" },
+    ...["/telimler", "/korporativ", "/fikirler", "/tedbirler", "/qalereya", "/videobloq", "/haqqimizda", "/elaqe"].map((path) => ({ path, priority: 0.7, freq: "monthly" as const })),
+    ...programs.map((p) => ({ path: `/telimler/${p.slug}`, priority: 0.8, freq: "monthly" as const })),
   ];
+  return paths.flatMap(({ path, priority, freq }) =>
+    (["az", "ru"] as const).map((lang) => ({
+      url: `${site.url}${lp(lang, path) === "/" ? "" : lp(lang, path)}`,
+      changeFrequency: freq,
+      priority: lang === "az" ? priority : priority - 0.1,
+      alternates: { languages: { az: `${site.url}${path === "/" ? "" : path}`, ru: `${site.url}${lp("ru", path)}` } },
+    })),
+  );
 }
