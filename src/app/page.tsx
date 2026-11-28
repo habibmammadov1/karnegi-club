@@ -2,6 +2,7 @@ import Link from "next/link";
 import Stories from "@/components/Stories";
 import VoiceWave from "@/components/VoiceWave";
 import HeroVideo from "@/components/HeroVideo";
+import Promo from "@/components/Promo";
 import { ClientLogos, CtaBand, ProgramList, ReviewCards } from "@/components/Blocks";
 import { facts, heroVideo, photos, site, stories, trainer } from "@/content/site";
 
@@ -26,6 +27,8 @@ export default function Home() {
       <section className="wrap">
         <Stories stories={stories} />
       </section>
+
+      <Promo />
 
       <section className="hero wrap">
         <div className="hero__text">

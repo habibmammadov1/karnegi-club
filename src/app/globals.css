@@ -1475,6 +1475,539 @@ img {
   outline-offset: 6px;
 }
 
+/* ---------- Endirim banneri ---------- */
+.promo-wrap {
+  padding-top: clamp(18px, 2.4vw, 28px);
+}
+.promo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(60% 120% at 22% 40%, rgba(1, 139, 207, 0.38) 0%, rgba(1, 139, 207, 0) 60%),
+    radial-gradient(40% 90% at 90% 10%, rgba(76, 195, 247, 0.18) 0%, rgba(76, 195, 247, 0) 70%),
+    #061b2a;
+  color: var(--white);
+  animation: rise 0.9s var(--ease, ease) 0.35s both;
+}
+.promo__main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(22px, 3vw, 34px) clamp(22px, 4vw, 52px) clamp(18px, 2.4vw, 26px);
+}
+.promo__kicker {
+  grid-column: 1;
+  color: #8fd9fa;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.promo__big {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  font-weight: 900;
+  font-size: clamp(72px, 9vw, 124px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-style: italic;
+  background: linear-gradient(175deg, #ffffff 0%, #e6f4fb 34%, #7fd0f4 58%, #018bcf 84%, #0a5e8d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(76, 195, 247, 0.45)) drop-shadow(0 6px 0 rgba(0, 40, 64, 0.6));
+  transform: skewX(-6deg);
+  padding-right: 0.08em;
+}
+.promo__big span {
+  margin-bottom: 0.32em;
+  font-size: 0.26em;
+  letter-spacing: -0.01em;
+}
+.promo__copy {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.promo__title {
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.promo__text {
+  max-width: 34em;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 15.5px;
+}
+.promo__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.promo__btn {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #4cc3f7, var(--blue));
+  color: var(--white);
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 10px 26px -12px rgba(76, 195, 247, 0.9);
+  transition: transform 0.25s var(--ease, ease), box-shadow 0.25s;
+}
+.promo__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -12px rgba(76, 195, 247, 1);
+}
+.promo__btn--ghost {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+}
+.promo__btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+.promo :focus-visible {
+  outline-color: var(--white);
+}
+.promo__ticker {
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 11px 0;
+}
+.promo__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.promo__tick {
+  padding-right: 18px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.promo__tick b {
+  color: #4cc3f7;
+}
+.promo__tick i {
+  padding-left: 18px;
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- Pulsuz sınaq dərsi pəncərəsi ---------- */
+.trial {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(3, 30, 46, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: fade 0.3s ease-out both;
+  overflow-y: auto;
+}
+.trial__card {
+  position: relative;
+  width: min(460px, 100%);
+  padding: clamp(26px, 4vw, 38px);
+  border-radius: 26px;
+  background: var(--white);
+  box-shadow: 0 40px 80px -30px rgba(3, 30, 46, 0.7);
+  transform-origin: 50% 0;
+  /* göydən düşür, yerə dəyib bir az yırğalanır */
+  animation: drop 1.1s cubic-bezier(0.22, 1, 0.36, 1) both, sway 1.6s ease-in-out 0.9s both;
+}
+.trial__card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  border-radius: 26px 26px 0 0;
+  background: linear-gradient(90deg, #4cc3f7, var(--blue), var(--deep));
+}
+/* kartın asıldığı ip */
+.trial__rope {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 2px;
+  height: 100vh;
+  margin-left: -1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.55));
+  animation: rope 1.6s ease-in 0.6s both;
+}
+.trial__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mist);
+  color: var(--ink);
+  cursor: pointer;
+}
+.trial__close:hover {
+  background: var(--sky);
+}
+.trial__kicker {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #e6f6ee;
+  color: #0a7d57;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.trial__title {
+  padding-right: 34px;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.trial__text {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 15.5px;
+}
+.trial__form {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+.trial__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.trial__row > *,
+.trial__form .field {
+  min-width: 0;
+}
+.trial__form .field input {
+  width: 100%;
+  min-width: 0;
+  background: var(--mist);
+}
+.trial__form .field input:focus {
+  background: var(--white);
+}
+.trial__fine {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+.trial__done {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.trial__done .trial__title {
+  padding-right: 0;
+}
+.trial__check {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #e6f6ee;
+  color: #0a7d57;
+  animation: pop 0.5s var(--ease, ease) both;
+}
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-110vh) rotate(-4deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(18px) rotate(1.5deg);
+  }
+  80% {
+    transform: translateY(-6px) rotate(-0.6deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  30% {
+    rotate: 1.2deg;
+  }
+  65% {
+    rotate: -0.7deg;
+  }
+}
+@keyframes rope {
+  to {
+    opacity: 0;
+  }
+}
+@media (max-width: 520px) {
+  .trial__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Demo AI köməkçi ---------- */
+.chat-launch {
+  position: fixed;
+  left: clamp(16px, 2.4vw, 28px);
+  bottom: clamp(16px, 2.4vw, 28px);
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #19a4e3 0%, var(--deep) 100%);
+  color: var(--white);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9), 0 16px 30px -12px rgba(0, 72, 110, 0.85);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease, ease);
+}
+.chat-launch:hover {
+  transform: translateY(-3px);
+}
+.chat-launch.is-open {
+  background: var(--ink);
+}
+.chat-launch__badge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--deep);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 10px -4px rgba(6, 43, 64, 0.5);
+}
+.chat {
+  position: fixed;
+  left: clamp(16px, 2.4vw, 28px);
+  bottom: calc(clamp(16px, 2.4vw, 28px) + 72px);
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  width: min(370px, calc(100vw - 32px));
+  height: min(540px, calc(100dvh - 120px));
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: 0 30px 70px -24px rgba(6, 43, 64, 0.55), 0 0 0 1px rgba(6, 43, 64, 0.06);
+  overflow: hidden;
+  transform-origin: bottom left;
+  animation: chat-in 0.35s var(--ease, ease) both;
+}
+.chat__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: linear-gradient(100deg, #05324d 0%, #07486f 55%, #0a6497 100%);
+  color: var(--white);
+}
+.chat__head img {
+  border-radius: 12px;
+}
+.chat__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 15.5px;
+}
+.chat__name span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 11px;
+  font-weight: 700;
+}
+.chat__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.75);
+}
+.chat__status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3ddc84;
+}
+.chat__list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  overflow-y: auto;
+  background: linear-gradient(180deg, var(--mist) 0%, var(--white) 100%);
+}
+.chat__msg {
+  max-width: 84%;
+  padding: 11px 14px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  animation: rise 0.35s var(--ease, ease) both;
+}
+.chat__msg--bot {
+  align-self: flex-start;
+  border-radius: 6px 18px 18px 18px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 6px 18px -12px rgba(6, 43, 64, 0.45);
+}
+.chat__msg--user {
+  align-self: flex-end;
+  border-radius: 18px 18px 6px 18px;
+  background: var(--blue);
+  color: var(--white);
+}
+.chat__link {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.chat__link:hover {
+  color: var(--deep);
+}
+.chat__typing {
+  display: flex;
+  gap: 5px;
+  padding: 14px 16px;
+}
+.chat__typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sky);
+  animation: typing 1s ease-in-out infinite;
+}
+.chat__typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.chat__typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.chat__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 18px 10px;
+}
+.chat__quick button {
+  padding: 7px 12px;
+  border: 1px solid var(--sky);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--deep);
+  font: 600 13px/1.2 var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.chat__quick button:hover {
+  background: var(--mist);
+  border-color: var(--blue);
+}
+.chat__form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 6px;
+  border-top: 1px solid var(--mist);
+}
+.chat__form input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--mist);
+  border-radius: 12px;
+  background: var(--mist);
+  font: 400 15px var(--text);
+  color: var(--ink);
+}
+.chat__form input:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: var(--white);
+}
+.chat__form button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--blue);
+  color: var(--white);
+  cursor: pointer;
+}
+.chat__form button:disabled {
+  background: var(--sky);
+  cursor: default;
+}
+.chat__note {
+  padding: 0 14px 10px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+@keyframes typing {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
 /* ---------- Tədbir kartları (sağda) ---------- */
 .efloat {
   position: fixed;
@@ -1588,6 +2121,39 @@ img {
   background: var(--blue);
   color: var(--white);
   font-size: 13px;
+}
+
+/* Hər 45 saniyədən bir qısa silkələnmə: diqqət çəkmək üçün */
+.efloat,
+.efloat__reopen {
+  transform-origin: 100% 100%;
+  animation: nudge 45s ease-in-out 45s infinite;
+}
+.efloat:hover,
+.efloat:focus-within {
+  animation-play-state: paused;
+}
+@keyframes nudge {
+  0%,
+  2.4%,
+  100% {
+    transform: none;
+  }
+  0.4% {
+    transform: rotate(-3deg) scale(1.03);
+  }
+  0.8% {
+    transform: rotate(2.5deg) scale(1.03);
+  }
+  1.2% {
+    transform: rotate(-2deg) scale(1.02);
+  }
+  1.6% {
+    transform: rotate(1.2deg) scale(1.01);
+  }
+  2% {
+    transform: rotate(-0.5deg);
+  }
 }
 
 /* Tədbir pəncərəsi */
@@ -2073,6 +2639,16 @@ img {
   .tband,
   .egrid {
     grid-template-columns: 1fr;
+  }
+  .promo__main {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    row-gap: 6px;
+  }
+  .promo__copy {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 8px;
   }
   /* Ensiz ekranda kartlar yalnız afişa kimi görünür */
   .efloat {
@@ -2648,6 +3224,12 @@ img {
     overflow-x: auto;
   }
   .logos__track,
+  .promo__track,
+  .efloat,
+  .efloat__reopen,
+  .trial__card,
+  .trial__rope,
+  .chat__typing span,
   .hero__badge,
   .hero__quote,
   .hero__photo .wave__bar,

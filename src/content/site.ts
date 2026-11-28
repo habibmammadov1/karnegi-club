@@ -204,6 +204,32 @@ export const clients = [
   "Xarici İşlər Nazirliyi",
 ];
 
+// Sayt açılandan sonra yuxarıdan düşən "pulsuz sınaq dərsi" pəncərəsi
+export const trial = {
+  delayMs: 35000,
+  kicker: "Pulsuz",
+  title: "Ödənişsiz sınaq dərsinə qoşulun",
+  text: "Təlimin necə keçdiyini öz gözünüzlə görün: bir dərsdə iştirak edin, sonra qərar verin.",
+  button: "Sınaq dərsinə yazıl",
+  fine: "Məlumatlarınız yalnız sizinlə əlaqə üçün istifadə olunur.",
+  doneText: "Komandamız qısa zamanda zəng edib sınaq dərsinin vaxtını sizinlə razılaşdıracaq.",
+};
+
+// Endirim banneri (ana səhifədə story-lərdən sonra). endsAt keçəndən sonra banner özü gizlənir.
+export const promo = {
+  endsAt: "2026-12-15T23:59:59+04:00",
+  kicker: "Dekabrın 15-dək",
+  percent: "25%",
+  title: "Dekabrın 15-dək 25% endirim",
+  text: "Bütün təlimlərə 25% endirim yalnız 15 dekabra qədər qüvvədədir. Yerinizi indidən təsdiqləyin.",
+  primary: { label: "Endirimlə yazıl", href: "/elaqe#muraciet" },
+  secondary: { label: "Təlimlərə bax", href: "/telimler" },
+  ticker: [
+    { text: "BÜTÜN TƏLİMLƏRƏ", accent: "–25%" },
+    { text: "DEKABRIN 15-DƏK", accent: "ENDİRİM" },
+  ],
+};
+
 // Tədbirlər: sağdakı kartlarda və /tedbirler səhifəsində göstərilir.
 // Tədbir keçəndən sonra onu bu siyahıdan silin, yenisini əlavə edin.
 export type EventItem = {
