@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import { getContent, ui } from "@/content";
@@ -44,17 +45,44 @@ export function ProgramList({ lang }: { lang: Lang }) {
   );
 }
 
+// Şəkli olmayan məzun üçün ad-soyadın baş hərfləri
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+}
+
 export function ReviewCards({ lang, limit }: { lang: Lang; limit?: number }) {
   const { reviews } = getContent(lang);
+  const t = ui[lang].blocks;
   return (
     <ul className="rgrid">
       {reviews.slice(0, limit).map((r) => (
         <li key={r.name + r.role} className="review">
+          <svg className="review__mark" viewBox="0 0 32 24" width="32" height="24" aria-hidden="true">
+            <path fill="currentColor" d="M0 24V14C0 6.300 4.400 1.600 12 0l1.500 3.400C9 4.700 6.700 7.300 6.400 11H12v13H0zm19 0V14c0-7.700 4.400-12.400 12-14l1 3.400c-4.500 1.300-6.800 3.900-7.100 7.600H31v13H19z" />
+          </svg>
           <blockquote>{r.text}</blockquote>
-          <p className="review__who">
-            <strong>{r.name}</strong>
-            <span>{r.role}</span>
-          </p>
+          <div className="review__who">
+            <span className="review__avatar" aria-hidden="true">
+              {r.photo ? <Image src={r.photo} alt="" width={96} height={96} /> : initials(r.name)}
+            </span>
+            <p>
+              <strong>{r.name}</strong>
+              <span>{r.role}</span>
+            </p>
+            {r.video && (
+              <a className="review__video" href={r.video} target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                  <path fill="currentColor" d="M8 5v14l11-7z" />
+                </svg>
+                {t.watchVideo}
+              </a>
+            )}
+          </div>
         </li>
       ))}
     </ul>

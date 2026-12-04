@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -99,8 +100,7 @@ export default function Header() {
       <header className="header">
         <div className="wrap header__inner">
           <Link href={lp(lang, "/")} className="logo" aria-label={t.homeAria}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/logo.png" alt="Karnegi Klub" width={224} height={70} />
+            <Image src="/images/logo.png" alt="Karnegi Klub" width={224} height={70} priority />
           </Link>
 
           <button

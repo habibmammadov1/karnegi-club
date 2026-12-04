@@ -48,7 +48,7 @@ function countUp(el: HTMLElement) {
   const spaced = /\s/.test(m[2].trim());
   const format = (n: number) => (spaced ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") : String(n));
   const start = performance.now();
-  const duration = 1700;
+  const duration = 1200;
 
   const step = (now: number) => {
     const p = Math.min(1, (now - start) / duration);
@@ -83,14 +83,14 @@ export default function Motion() {
             countUp(el);
             continue;
           }
-          const delay = Math.min(n++, 5) * 90;
+          const delay = Math.min(n++, 4) * 60;
           el.style.setProperty("--rd", `${delay}ms`);
           el.classList.add("is-in");
           // Animasiya bitəndən sonra blokun öz hover keçidləri işləsin
-          window.setTimeout(() => el.classList.add("is-done"), 1000 + delay);
+          window.setTimeout(() => el.classList.add("is-done"), 600 + delay);
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+      { rootMargin: "0px 0px 6% 0px", threshold: 0.05 },
     );
     items.forEach((el) => io.observe(el));
     counters.forEach((el) => io.observe(el));

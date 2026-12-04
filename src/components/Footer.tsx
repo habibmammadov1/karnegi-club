@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getContent, ui } from "@/content";
 import { lp, type Lang } from "@/i18n";
@@ -11,8 +12,7 @@ export default function Footer({ lang }: { lang: Lang }) {
       <div className="wrap footer__grid">
         <div>
           <Link href={lp(lang, "/")} className="footer__logo" aria-label={t.homeAria}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/logo.png" alt="Karnegi Klub" width={224} height={70} loading="lazy" />
+            <Image src="/images/logo.png" alt="Karnegi Klub" width={224} height={70} />
           </Link>
           <p className="footer__note">{t.footer.note}</p>
         </div>

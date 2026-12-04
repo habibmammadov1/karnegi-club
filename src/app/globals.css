@@ -1197,6 +1197,11 @@ img {
   display: grid;
   gap: 0;
 }
+.tband__note {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
 .tband__nums div {
   display: flex;
   align-items: baseline;
@@ -1269,13 +1274,59 @@ img {
   font-size: 18px;
   line-height: 1.5;
 }
+.review__mark {
+  color: var(--blue);
+  opacity: 0.35;
+}
+.review blockquote {
+  flex: 1;
+}
 .review__who {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
   font-size: 14px;
 }
-.review__who span {
+.review__who p {
+  display: flex;
+  flex-direction: column;
+}
+.review__who p span {
   color: var(--ink-soft);
+}
+.review__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--sky);
+  color: var(--deep);
+  font-weight: 800;
+  font-size: 16px;
+}
+.review__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.review__video {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--blue);
+  font-weight: 700;
+}
+.review__video:hover {
+  background: var(--blue);
+  color: var(--white);
 }
 
 /* Apply */
@@ -1634,33 +1685,6 @@ img {
 }
 .promo :focus-visible {
   outline-color: var(--white);
-}
-.promo__ticker {
-  overflow: hidden;
-  padding: 10px 0;
-  background: rgba(255, 255, 255, 0.14);
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-}
-.promo__track {
-  display: flex;
-  width: max-content;
-  animation: marquee 40s linear infinite;
-}
-.promo__tick {
-  padding-right: 18px;
-  font-family: var(--promo-font);
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-.promo__tick b {
-  color: #063a5a;
-}
-.promo__tick i {
-  padding-left: 18px;
-  font-style: normal;
-  color: rgba(255, 255, 255, 0.55);
 }
 
 /* ---------- Pulsuz sınaq dərsi pəncərəsi ---------- */
@@ -2063,152 +2087,11 @@ img {
   }
 }
 
-/* ---------- Tədbir kartları (sağda) ---------- */
-.efloat {
-  position: fixed;
-  right: clamp(16px, 2.4vw, 28px);
-  bottom: calc(clamp(16px, 2.4vw, 28px) + 142px);
-  z-index: 45;
-  width: 272px;
-  padding: 12px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--sky);
-  box-shadow: 0 24px 48px -22px rgba(6, 43, 64, 0.5);
-}
-.efloat__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 2px 2px 10px 6px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--deep);
-}
-.efloat__head button {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--mist);
-  color: var(--ink-soft);
-  cursor: pointer;
-}
-.efloat__head button:hover {
-  background: var(--sky);
-  color: var(--ink);
-}
-.efloat ul {
-  display: grid;
-  gap: 8px;
-}
-.ecard {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 8px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--mist);
-  color: var(--ink);
-  font-family: var(--text);
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 0.2s, transform 0.2s;
-}
-.ecard:hover {
-  background: var(--sky);
-  transform: translateX(-3px);
-}
-.ecard img {
-  flex: none;
-  width: 52px;
-  height: 66px;
-  border-radius: 9px;
-  object-fit: cover;
-  object-position: 50% 0;
-}
-.ecard__text {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
+/* ---------- Tədbir tarixi ---------- */
 .ecard__date {
   font-size: 12.5px;
   font-weight: 700;
   color: var(--blue);
-}
-.ecard__title {
-  font-size: 14.5px;
-  font-weight: 700;
-  line-height: 1.25;
-}
-.efloat__reopen {
-  position: fixed;
-  right: clamp(16px, 2.4vw, 28px);
-  bottom: calc(clamp(16px, 2.4vw, 28px) + 142px);
-  z-index: 45;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 8px 0 16px;
-  border: 1px solid var(--sky);
-  border-radius: 999px;
-  background: var(--white);
-  color: var(--deep);
-  font: 700 14px/1 var(--text);
-  box-shadow: 0 14px 28px -16px rgba(6, 43, 64, 0.5);
-  cursor: pointer;
-}
-.efloat__reopen span {
-  display: grid;
-  place-items: center;
-  min-width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--blue);
-  color: var(--white);
-  font-size: 13px;
-}
-
-/* Hər 45 saniyədən bir qısa silkələnmə: diqqət çəkmək üçün */
-.efloat,
-.efloat__reopen {
-  transform-origin: 100% 100%;
-  animation: nudge 45s ease-in-out 45s infinite;
-}
-.efloat:hover,
-.efloat:focus-within {
-  animation-play-state: paused;
-}
-@keyframes nudge {
-  0%,
-  2.4%,
-  100% {
-    transform: none;
-  }
-  0.4% {
-    transform: rotate(-3deg) scale(1.03);
-  }
-  0.8% {
-    transform: rotate(2.5deg) scale(1.03);
-  }
-  1.2% {
-    transform: rotate(-2deg) scale(1.02);
-  }
-  1.6% {
-    transform: rotate(1.2deg) scale(1.01);
-  }
-  2% {
-    transform: rotate(-0.5deg);
-  }
 }
 
 /* Tədbir pəncərəsi */
@@ -2729,30 +2612,6 @@ img {
     grid-row: auto;
     margin-top: 8px;
   }
-  /* Ensiz ekranda kartlar yalnız afişa kimi görünür */
-  .efloat {
-    width: auto;
-    padding: 8px;
-    border-radius: 18px;
-  }
-  .efloat__head {
-    display: none;
-  }
-  .ecard {
-    padding: 0;
-    background: none;
-  }
-  .ecard:hover {
-    background: none;
-    transform: scale(1.05);
-  }
-  .ecard__text {
-    display: none;
-  }
-  .ecard img {
-    width: 46px;
-    height: 58px;
-  }
   .hero {
     overflow-x: clip;
   }
@@ -2986,7 +2845,7 @@ img {
   .practice__text
 ):not(.is-in) {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(16px);
 }
 .motion :is(
   .section__head,
@@ -3016,7 +2875,7 @@ img {
   .ratio,
   .practice__text
 ):not(.is-done) {
-  transition: opacity 0.9s var(--ease) var(--rd, 0ms), transform 0.9s var(--ease) var(--rd, 0ms);
+  transition: opacity 0.5s var(--ease) var(--rd, 0ms), transform 0.5s var(--ease) var(--rd, 0ms);
 }
 /* Sayılan rəqəmlər sayma başlayana qədər gizlidir */
 .motion :is(.facts dd, .tband__nums dd, .about__facts dd, .trainer__nums dd):not(.is-counting) {
@@ -3062,10 +2921,10 @@ img {
 }
 .hero__line > * {
   display: inline-block;
-  animation: line-up 1.05s var(--ease) 0.15s both;
+  animation: line-up 0.7s var(--ease) both;
 }
 .hero__line + .hero__line > * {
-  animation-delay: 0.3s;
+  animation-delay: 0.08s;
 }
 .hero__title em {
   position: relative;
@@ -3082,33 +2941,33 @@ img {
   border-radius: 99px;
   background: linear-gradient(90deg, #8fd9fa, rgba(1, 139, 207, 0.35));
   transform-origin: left;
-  animation: draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 1.05s both;
+  animation: draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.5s both;
 }
 .hero__eyebrow {
-  animation: rise 0.8s var(--ease) 0.05s both;
+  animation: rise 0.5s var(--ease) both;
 }
 .hero__eyebrow span {
   transform-origin: left;
-  animation: draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.3s both;
+  animation: draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both;
 }
 .hero__lead {
-  animation: rise 0.9s var(--ease) 0.5s both;
+  animation: rise 0.5s var(--ease) 0.12s both;
 }
 .hero__actions {
-  animation: rise 0.9s var(--ease) 0.62s both;
+  animation: rise 0.5s var(--ease) 0.18s both;
 }
 .hero__note {
-  animation: rise 0.9s var(--ease) 0.74s both;
+  animation: rise 0.5s var(--ease) 0.24s both;
 }
 .facts__item {
-  animation: rise 0.9s var(--ease) both;
-  animation-delay: 0.85s;
+  animation: rise 0.5s var(--ease) both;
+  animation-delay: 0.3s;
 }
 .facts__item:nth-child(2) {
-  animation-delay: 0.95s;
+  animation-delay: 0.36s;
 }
 .facts__item:nth-child(3) {
-  animation-delay: 1.05s;
+  animation-delay: 0.42s;
 }
 
 /* Hero şəkli: aşağıdan açılır, arxadakı lövhə yerinə oturur */
@@ -3116,28 +2975,28 @@ img {
   will-change: transform;
 }
 .hero__visual::before {
-  animation: plate 1.2s var(--ease) 0.35s both;
+  animation: plate 0.8s var(--ease) 0.15s both;
 }
 .hero__photo {
-  animation: wipe 1.25s cubic-bezier(0.7, 0, 0.2, 1) 0.1s both;
+  animation: wipe 0.8s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 .hero__photo img {
-  animation: settle 1.9s var(--ease) 0.1s both;
+  animation: settle 1.2s var(--ease) both;
 }
 .hero__name {
-  animation: rise 0.8s var(--ease) 1s both;
+  animation: rise 0.5s var(--ease) 0.5s both;
 }
 .hero__badge {
-  animation: pop 0.7s var(--ease) 1.05s both, bob 5s ease-in-out 1.75s infinite alternate;
+  animation: pop 0.5s var(--ease) 0.55s both, bob 5s ease-in-out 1.1s infinite alternate;
 }
 .hero__quote {
-  animation: pop 0.7s var(--ease) 1.2s both, bob 6s ease-in-out 1.9s infinite alternate-reverse;
+  animation: pop 0.5s var(--ease) 0.65s both, bob 6s ease-in-out 1.2s infinite alternate-reverse;
 }
 
 /* Səs dalğası: açılandan sonra yavaşca "danışır" */
 .hero__photo .wave__bar {
   animation: speak 1.1s var(--ease) both, talk 1.7s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 22ms + 0.9s), calc(var(--i) * 37ms + 2s);
+  animation-delay: calc(var(--i) * 22ms + 0.5s), calc(var(--i) * 37ms + 1.6s);
 }
 .hero__photo .wave__bar:nth-child(2n) {
   animation-duration: 1.1s, 1.35s;
@@ -3151,13 +3010,13 @@ img {
 
 /* Story dairələri növbə ilə */
 .stories__track > li {
-  animation: rise 0.7s var(--ease) both;
-  animation-delay: calc(var(--i, 0) * 60ms);
+  animation: rise 0.5s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
 }
 
 /* Daxili səhifələrin başlığı */
 .phero > * {
-  animation: rise 0.9s var(--ease) both;
+  animation: rise 0.5s var(--ease) both;
 }
 .phero > :nth-child(2) {
   animation-delay: 0.1s;
@@ -3312,9 +3171,6 @@ img {
     overflow-x: auto;
   }
   .logos__track,
-  .promo__track,
-  .efloat,
-  .efloat__reopen,
   .trial__card,
   .trial__rope,
   .chat__typing span,

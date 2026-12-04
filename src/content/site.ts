@@ -226,10 +226,6 @@ export const promo = {
   text: "Bütün təlimlərə 25% endirim yalnız 15 dekabra qədər qüvvədədir. Yerinizi indidən təsdiqləyin.",
   primary: { label: "Endirimlə yazıl", href: "/elaqe#muraciet" },
   secondary: { label: "Təlimlərə bax", href: "/telimler" },
-  ticker: [
-    { text: "BÜTÜN TƏLİMLƏRƏ", accent: "–25%" },
-    { text: "DEKABRIN 15-DƏK", accent: "ENDİRİM" },
-  ],
 };
 
 // Tədbirlər: sağdakı kartlarda və /tedbirler səhifəsində göstərilir.
@@ -306,7 +302,10 @@ export const clientLogos = [
   { src: "/images/musteriler/18.jpg", name: "" },
 ];
 
-export const reviews = [
+// photo: /images/... (kvadrat şəkil); video: YouTube/Instagram linki. İkisi də istəyə bağlıdır.
+export type Review = { text: string; name: string; role: string; photo?: string; video?: string };
+
+export const reviews: Review[] = [
   {
     text: "Təlim mənə auditoriya qarşısında sərbəst çıxış etməyin sirlərini öyrətdi. Bu təlimdən sonra natiqlik yarışmasında qalib oldum.",
     name: "Nərgiz Əliyeva",

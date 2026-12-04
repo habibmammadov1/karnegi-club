@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { CtaBand, PageHero } from "@/components/Blocks";
 import { getContent, ui } from "@/content";
@@ -20,8 +21,7 @@ export default async function GalleryPage({ params }: { params: Promise<{ lang: 
         <ul className="gallery">
           {gallery.map((g) => (
             <li key={g.src}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={g.src} alt={g.alt} width={740} height={740} loading="lazy" />
+              <Image src={g.src} alt={g.alt} width={740} height={740} sizes="(max-width: 760px) 50vw, 370px" />
             </li>
           ))}
         </ul>

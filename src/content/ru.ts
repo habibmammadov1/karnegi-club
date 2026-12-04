@@ -2,7 +2,7 @@
 // Tərcümələri doğma dil daşıyıcısının yoxlaması tövsiyə olunur.
 import type { Content } from "./index";
 import * as az from "./site";
-import type { EventItem, NavItem, Program, Story } from "./site";
+import type { EventItem, NavItem, Program, Review, Story } from "./site";
 
 const site = {
   ...az.site,
@@ -164,10 +164,6 @@ const promo = {
   text: "Скидка 25% на все тренинги действует только до 15 декабря. Забронируйте место уже сейчас.",
   primary: { ...az.promo.primary, label: "Записаться со скидкой" },
   secondary: { ...az.promo.secondary, label: "Смотреть тренинги" },
-  ticker: [
-    { text: "НА ВСЕ ТРЕНИНГИ", accent: "–25%" },
-    { text: "ДО 15 ДЕКАБРЯ", accent: "СКИДКА" },
-  ],
 };
 
 const eventsRu: Record<string, Partial<EventItem>> = {
@@ -192,7 +188,7 @@ const eventsRu: Record<string, Partial<EventItem>> = {
 };
 const events: EventItem[] = az.events.map((e) => ({ ...e, ...eventsRu[e.id] }));
 
-const reviews = [
+const reviews: Review[] = [
   { text: "Тренинг раскрыл мне секреты свободного выступления перед аудиторией. После него я победила в конкурсе ораторов.", name: "Наргиз Алиева", role: "Финансист" },
   { text: "Я представляю тренинги Наджафа муаллима как SEO: как сайту, так и человеку нужна оптимизация, чтобы двигаться вперёд.", name: "Эльнур Халилсой", role: "Hiremood, основатель" },
   { text: "Тренинги сыграли большую роль в борьбе с моими комплексами и в росте уверенности в себе. И ещё они были очень весёлыми.", name: "Вусал Асади", role: "Стамбульский университет, студент" },

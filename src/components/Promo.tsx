@@ -41,23 +41,6 @@ export default function Promo() {
             </div>
           </div>
         </div>
-        {/* Aşağıdakı axan zolaq: siyahı iki dəfə göstərilir ki, hərəkət fasiləsiz olsun */}
-        <div className="promo__ticker" aria-hidden="true">
-          <div className="promo__track">
-            {[0, 1].map((copy) => (
-              <span key={copy}>
-                {Array.from({ length: 4 }).flatMap((_, i) =>
-                  promo.ticker.map((t, j) => (
-                    <span key={`${i}-${j}`} className="promo__tick">
-                      {t.text} <b>{t.accent}</b>
-                      <i>•</i>
-                    </span>
-                  )),
-                )}
-              </span>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

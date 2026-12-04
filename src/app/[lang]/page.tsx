@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Stories from "@/components/Stories";
 import VoiceWave from "@/components/VoiceWave";
 import HeroVideo from "@/components/HeroVideo";
 import Promo from "@/components/Promo";
+import { EventsGrid } from "@/components/Events";
 import { ClientLogos, CtaBand, ProgramList, ReviewCards } from "@/components/Blocks";
 import { getContent, ui } from "@/content";
 import { langFrom, lp, pageMeta } from "@/i18n";
@@ -34,12 +36,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      <section className="wrap">
-        <Stories stories={stories} />
-      </section>
-
-      <Promo />
 
       <section className="hero wrap">
         <div className="hero__text">
@@ -73,8 +69,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
         <div className="hero__visual">
           <div className="hero__photo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photos.portrait} alt={trainer.name} width={700} height={1000} fetchPriority="high" />
+            <Image src={photos.portrait} alt={trainer.name} width={700} height={1000} priority sizes="(max-width: 1020px) 90vw, 560px" />
             <VoiceWave />
             <p className="hero__name">
               <strong>{trainer.name}</strong>
@@ -100,6 +95,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </dl>
       </section>
 
+      <section className="wrap">
+        <Stories stories={stories} />
+      </section>
+
+      <Promo />
+
       <section className="wrap hvideo-wrap">
         <HeroVideo src={heroVideo.src} poster={heroVideo.poster} label={heroVideo.label} />
       </section>
@@ -115,6 +116,16 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </section>
 
       <section className="section wrap">
+        <div className="section__head">
+          <h2 className="h2">{t.eventsTitle}</h2>
+          <Link href={lp(lang, "/tedbirler")} className="more">
+            {t.allEvents}
+          </Link>
+        </div>
+        <EventsGrid />
+      </section>
+
+      <section className="section wrap">
         <div className="tband">
           <div>
             <p className="tband__k">{t.trainerKicker}</p>
@@ -124,14 +135,17 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               {t.about}
             </Link>
           </div>
-          <dl className="tband__nums">
-            {trainer.numbers.map((n) => (
-              <div key={n.label}>
-                <dd>{n.value}</dd>
-                <dt>{n.label}</dt>
-              </div>
-            ))}
-          </dl>
+          <div>
+            <p className="tband__note">{t.trainerNumsNote}</p>
+            <dl className="tband__nums">
+              {trainer.numbers.map((n) => (
+                <div key={n.label}>
+                  <dd>{n.value}</dd>
+                  <dt>{n.label}</dt>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 

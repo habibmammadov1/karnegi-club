@@ -10,10 +10,11 @@ export default function HeroVideo({ src, poster, label }: { src: string; poster:
   const t = ui[useLang()].video;
   const video = useRef<HTMLVideoElement | null>(null);
   const [muted, setMuted] = useState(true);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(true);
   const userPaused = useRef(false);
 
-  // Video ekrana girəndə oxunur, ekrandan çıxanda dayanır
+  // Video ekrana girəndə oxunur, ekrandan çıxanda dayanır.
+  // preload="none": 14 MB-lıq fayl yalnız video ekrana çatanda yüklənir.
   useEffect(() => {
     const v = video.current;
     if (!v || !("IntersectionObserver" in window)) return;
@@ -55,18 +56,20 @@ export default function HeroVideo({ src, poster, label }: { src: string; poster:
       <video
         ref={video}
         className="hvideo__media"
-        src={src}
         poster={poster}
-        autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-label={label}
         onClick={togglePlay}
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
-      />
+      >
+        {/* AV1 (2.9 MB) dəstəklənirsə onu, yoxsa H.264 (5.2 MB) yüklənir. Fayllar: tanitim-av1.mp4 və tanitim.mp4 */}
+        <source src={src.replace(/\.mp4$/, "-av1.mp4")} type='video/mp4; codecs="av01.0.05M.08"' />
+        <source src={src} type="video/mp4" />
+      </video>
       <div className="hvideo__controls">
         <button type="button" className="hvideo__btn" onClick={togglePlay} aria-label={paused ? t.play : t.pause}>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">

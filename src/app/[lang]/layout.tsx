@@ -6,9 +6,7 @@ import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { EventsFloat } from "@/components/Events";
 import Motion from "@/components/Motion";
-import ChatDemo from "@/components/ChatDemo";
 import TrialPopup from "@/components/TrialPopup";
 import { LangProvider } from "@/components/LangProvider";
 import { getContent, ui } from "@/content";
@@ -73,10 +71,8 @@ export default async function RootLayout({ children, params }: { children: React
           <Header />
           <main id="main">{children}</main>
           <Footer lang={lang} />
-          <EventsFloat />
           <Motion />
           <WhatsAppButton />
-          <ChatDemo />
           <TrialPopup />
         </LangProvider>
       </body>

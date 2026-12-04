@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { ClientLogos, CtaBand, PageHero } from "@/components/Blocks";
 import { getContent, ui } from "@/content";
@@ -35,8 +36,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
 
       <section className="section wrap trainer">
         <div className="trainer__photo">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photos.portrait} alt={trainer.name} width={700} height={1000} />
+          <Image src={photos.portrait} alt={trainer.name} width={700} height={1000} priority sizes="(max-width: 1020px) 90vw, 560px" />
         </div>
         <div className="trainer__body">
           <h2 className="h2">{trainer.name}</h2>
@@ -60,12 +60,10 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
       <section className="section wrap">
         <ul className="duo">
           <li>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photos.stage} alt={`${trainer.name} ${t.stageAlt}`} width={600} height={400} loading="lazy" />
+            <Image src={photos.stage} alt={`${trainer.name} ${t.stageAlt}`} width={600} height={400} sizes="(max-width: 760px) 90vw, 600px" />
           </li>
           <li>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photos.heart} alt={trainer.name} width={600} height={400} loading="lazy" />
+            <Image src={photos.heart} alt={trainer.name} width={600} height={400} sizes="(max-width: 760px) 90vw, 600px" />
           </li>
         </ul>
       </section>
