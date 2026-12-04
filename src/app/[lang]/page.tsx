@@ -37,6 +37,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
+      <section className="wrap">
+        <Stories stories={stories} />
+      </section>
+
       <section className="hero wrap">
         <div className="hero__text">
           <p className="hero__eyebrow">
@@ -93,10 +97,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </div>
           ))}
         </dl>
-      </section>
-
-      <section className="wrap">
-        <Stories stories={stories} />
       </section>
 
       <Promo />

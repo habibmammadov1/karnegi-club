@@ -436,6 +436,10 @@ img {
 .hvideo-wrap {
   padding-top: 0;
 }
+/* Endirim banneri ilə video arasında boşluq */
+.promo-wrap + .hvideo-wrap {
+  padding-top: clamp(32px, 5vw, 56px);
+}
 .hvideo {
   position: relative;
   aspect-ratio: 16 / 9;

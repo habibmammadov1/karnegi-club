@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Motion from "@/components/Motion";
 import TrialPopup from "@/components/TrialPopup";
+import ChatDemo from "@/components/ChatDemo";
 import { LangProvider } from "@/components/LangProvider";
 import { getContent, ui } from "@/content";
 import { isLang, langFrom, locales, pageMeta } from "@/i18n";
@@ -73,6 +74,7 @@ export default async function RootLayout({ children, params }: { children: React
           <Footer lang={lang} />
           <Motion />
           <WhatsAppButton />
+          <ChatDemo />
           <TrialPopup />
         </LangProvider>
       </body>
