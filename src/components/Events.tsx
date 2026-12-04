@@ -1,9 +1,11 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { EventItem } from "@/content/site";
 import { getContent, ui } from "@/content";
 import { useLang } from "@/components/LangProvider";
+import { stripLang } from "@/i18n";
 
 // Tədbir pəncərəsi: şəkil, məlumat və keçid linki
 function EventModal({ event, onClose }: { event: EventItem; onClose: () => void }) {
@@ -87,6 +89,57 @@ function useEventModal() {
     />
   );
   return { show, modal };
+}
+
+// Ekranın sağ tərəfində dayanan tədbir kartları
+export function EventsFloat() {
+  const lang = useLang();
+  const { events } = getContent(lang);
+  const t = ui[lang].events;
+  const pathname = stripLang(usePathname());
+  const [hidden, setHidden] = useState(false);
+  const { show, modal } = useEventModal();
+
+  // Tədbirlər səhifəsində kartlar onsuz da səhifənin özündədir
+  if (events.length === 0 || pathname === "/tedbirler") return null;
+
+  return (
+    <>
+      {hidden ? (
+        <button type="button" className="efloat__reopen" onClick={() => setHidden(false)}>
+          {t.reopen} <span>{events.length}</span>
+        </button>
+      ) : (
+        <aside className="efloat" aria-label={t.upcoming}>
+          <div className="efloat__head">
+            <p>{t.upcoming}</p>
+            <button type="button" onClick={() => setHidden(true)} aria-label={t.hide}>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
+          <ul>
+            {events.map((e) => (
+              <li key={e.id}>
+                <button type="button" className="ecard" onClick={(ev) => show(e, ev.currentTarget)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={e.image} alt="" />
+                  <span className="ecard__text">
+                    <span className="ecard__date">
+                      {e.date} · {e.time}
+                    </span>
+                    <span className="ecard__title">{e.short}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+      {modal}
+    </>
+  );
 }
 
 // Tədbirlər səhifəsindəki böyük kartlar

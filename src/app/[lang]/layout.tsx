@@ -3,12 +3,7 @@ import { notFound } from "next/navigation";
 import "@fontsource-variable/montserrat/index.css";
 import localFont from "next/font/local";
 import "../globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import Motion from "@/components/Motion";
-import TrialPopup from "@/components/TrialPopup";
-import ChatDemo from "@/components/ChatDemo";
 import { LangProvider } from "@/components/LangProvider";
 import { getContent, ui } from "@/content";
 import { isLang, langFrom, locales, pageMeta } from "@/i18n";
@@ -66,16 +61,8 @@ export default async function RootLayout({ children, params }: { children: React
       </head>
       <body>
         <LangProvider lang={lang}>
-          <a className="skip" href="#main">
-            {ui[lang].skip}
-          </a>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer lang={lang} />
+          {children}
           <Motion />
-          <WhatsAppButton />
-          <ChatDemo />
-          <TrialPopup />
         </LangProvider>
       </body>
     </html>

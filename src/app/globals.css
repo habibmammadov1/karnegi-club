@@ -501,6 +501,17 @@ img {
   margin-inline: calc(var(--gutter) * -1);
   padding-inline: var(--gutter);
 }
+/* Ana səhifə: story-lərin üstündə və altında eyni boşluq
+   (4px və 6px — .stories__track-in öz daxili boşluqlarıdır) */
+.stories-wrap .stories {
+  margin-top: calc(clamp(24px, 3.5vw, 44px) - 4px);
+}
+.stories-wrap + .hero {
+  padding-top: calc(clamp(24px, 3.5vw, 44px) - 6px);
+}
+.stories-wrap + .hero .hero__text {
+  padding-top: 0;
+}
 .stories::-webkit-scrollbar {
   display: none;
 }
@@ -2091,11 +2102,152 @@ img {
   }
 }
 
-/* ---------- Tədbir tarixi ---------- */
+/* ---------- Tədbir kartları (sağda) ---------- */
+.efloat {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 28px);
+  bottom: calc(clamp(16px, 2.4vw, 28px) + 142px);
+  z-index: 45;
+  width: 272px;
+  padding: 12px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--sky);
+  box-shadow: 0 24px 48px -22px rgba(6, 43, 64, 0.5);
+}
+.efloat__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 2px 10px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--deep);
+}
+.efloat__head button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mist);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.efloat__head button:hover {
+  background: var(--sky);
+  color: var(--ink);
+}
+.efloat ul {
+  display: grid;
+  gap: 8px;
+}
+.ecard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+.ecard:hover {
+  background: var(--sky);
+  transform: translateX(-3px);
+}
+.ecard img {
+  flex: none;
+  width: 52px;
+  height: 66px;
+  border-radius: 9px;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.ecard__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
 .ecard__date {
   font-size: 12.5px;
   font-weight: 700;
   color: var(--blue);
+}
+.ecard__title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.efloat__reopen {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 28px);
+  bottom: calc(clamp(16px, 2.4vw, 28px) + 142px);
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 8px 0 16px;
+  border: 1px solid var(--sky);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--deep);
+  font: 700 14px/1 var(--text);
+  box-shadow: 0 14px 28px -16px rgba(6, 43, 64, 0.5);
+  cursor: pointer;
+}
+.efloat__reopen span {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 13px;
+}
+
+/* Hər 45 saniyədən bir qısa silkələnmə: diqqət çəkmək üçün */
+.efloat,
+.efloat__reopen {
+  transform-origin: 100% 100%;
+  animation: nudge 45s ease-in-out 45s infinite;
+}
+.efloat:hover,
+.efloat:focus-within {
+  animation-play-state: paused;
+}
+@keyframes nudge {
+  0%,
+  2.4%,
+  100% {
+    transform: none;
+  }
+  0.4% {
+    transform: rotate(-3deg) scale(1.03);
+  }
+  0.8% {
+    transform: rotate(2.5deg) scale(1.03);
+  }
+  1.2% {
+    transform: rotate(-2deg) scale(1.02);
+  }
+  1.6% {
+    transform: rotate(1.2deg) scale(1.01);
+  }
+  2% {
+    transform: rotate(-0.5deg);
+  }
 }
 
 /* Tədbir pəncərəsi */
@@ -2615,6 +2767,30 @@ img {
     grid-column: 1;
     grid-row: auto;
     margin-top: 8px;
+  }
+  /* Ensiz ekranda kartlar yalnız afişa kimi görünür */
+  .efloat {
+    width: auto;
+    padding: 8px;
+    border-radius: 18px;
+  }
+  .efloat__head {
+    display: none;
+  }
+  .ecard {
+    padding: 0;
+    background: none;
+  }
+  .ecard:hover {
+    background: none;
+    transform: scale(1.05);
+  }
+  .ecard__text {
+    display: none;
+  }
+  .ecard img {
+    width: 46px;
+    height: 58px;
   }
   .hero {
     overflow-x: clip;
@@ -3175,6 +3351,8 @@ img {
     overflow-x: auto;
   }
   .logos__track,
+  .efloat,
+  .efloat__reopen,
   .trial__card,
   .trial__rope,
   .chat__typing span,
@@ -3183,5 +3361,160 @@ img {
   .hero__photo .wave__bar,
   .cta {
     animation: none !important;
+  }
+}
+
+/* ---------- Sosial media (/sosial-media, taplink) ---------- */
+.tlink {
+  min-height: 100svh;
+  display: grid;
+  justify-items: center;
+  padding: clamp(40px, 8vh, 72px) 20px 40px;
+  background: radial-gradient(120% 70% at 50% 0%, #0b5a86 0%, var(--navy) 55%, #04263b 100%);
+  color: var(--white);
+}
+.tlink__col {
+  width: 100%;
+  max-width: 440px;
+}
+.tlink__head {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-bottom: 36px;
+  text-align: center;
+}
+.tlink__logo {
+  width: 196px;
+  height: auto;
+}
+.tlink__lead {
+  max-width: 34ch;
+  text-wrap: balance;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+.tlink__group + .tlink__group {
+  margin-top: 28px;
+}
+.tlink__title {
+  margin: 0 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+}
+.tlink__list {
+  display: grid;
+  gap: 10px;
+}
+.tlink__item {
+  --brand: var(--blue);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.tlink__item--instagram {
+  --brand: #d62976;
+}
+.tlink__item--facebook {
+  --brand: #1877f2;
+}
+.tlink__item--tiktok {
+  --brand: #000000;
+}
+.tlink :focus-visible {
+  outline-color: var(--white);
+}
+.tlink__item--youtube {
+  --brand: #ff0000;
+}
+.tlink__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  transition: background-color 0.2s, color 0.2s;
+}
+.tlink__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.tlink__text strong {
+  font-size: 15.5px;
+}
+.tlink__text span {
+  overflow: hidden;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.62);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tlink__go {
+  flex: none;
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 0.2s, transform 0.25s var(--ease);
+}
+.tlink__item:hover,
+.tlink__item:focus-visible {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 34px -22px rgba(0, 0, 0, 0.6);
+  transform: translateY(-2px);
+}
+.tlink__item:hover .tlink__icon,
+.tlink__item:focus-visible .tlink__icon {
+  background: var(--brand);
+  color: var(--white);
+}
+.tlink__item:hover .tlink__go,
+.tlink__item:focus-visible .tlink__go {
+  color: var(--white);
+  transform: translate(2px, -2px);
+}
+.tlink__item:active {
+  transform: scale(0.99);
+}
+.tlink__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 36px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.45);
+}
+.tlink__foot a {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+}
+.tlink__foot a:hover {
+  text-decoration: underline;
+}
+/* Açılanda elementlər növbə ilə görünür */
+.tlink [style*="--i"] {
+  animation: rise 0.45s var(--ease) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tlink [style*="--i"] {
+    animation: none;
+  }
+  .tlink__item {
+    transition: none;
   }
 }

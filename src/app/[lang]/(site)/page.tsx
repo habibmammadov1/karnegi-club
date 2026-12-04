@@ -5,7 +5,6 @@ import Stories from "@/components/Stories";
 import VoiceWave from "@/components/VoiceWave";
 import HeroVideo from "@/components/HeroVideo";
 import Promo from "@/components/Promo";
-import { EventsGrid } from "@/components/Events";
 import { ClientLogos, CtaBand, ProgramList, ReviewCards } from "@/components/Blocks";
 import { getContent, ui } from "@/content";
 import { langFrom, lp, pageMeta } from "@/i18n";
@@ -37,7 +36,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="wrap">
+      <section className="wrap stories-wrap">
         <Stories stories={stories} />
       </section>
 
@@ -115,15 +114,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <ProgramList lang={lang} />
       </section>
 
-      <section className="section wrap">
-        <div className="section__head">
-          <h2 className="h2">{t.eventsTitle}</h2>
-          <Link href={lp(lang, "/tedbirler")} className="more">
-            {t.allEvents}
-          </Link>
-        </div>
-        <EventsGrid />
-      </section>
 
       <section className="section wrap">
         <div className="tband">
