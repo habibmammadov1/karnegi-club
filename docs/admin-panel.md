@@ -38,4 +38,8 @@ Bazaya köçürmə ayrıca addım deyil: bölmə ilk dəfə admin paneldə yadda
 
 ## Vercel haqqında
 
-Admin panel bazaya ehtiyac duyur, Vercel-də isə baza yoxdur. Ona görə bu iş `admin-panel` budağındadır və sayt öz serverə (Docker) köçənə qədər `main`-ə birləşdirilməməlidir.
+Hazırda sayt Vercel-dədir, baza isə Azure-dakı `the9thway-pg` serverindədir (ayrıca `karnegi` bazası və `karnegi_app` istifadəçisi).
+
+- Baza və istifadəçi `scripts/azure-db-setup.ps1` ilə yaradılır. Skript admin şifrəsini soruşur və Vercel üçün `DATABASE_URL` və `ADMIN_SETUP_CODE` dəyərlərini çıxarır. Bunları Vercel-in Environment Variables bölməsinə özünüz yazırsınız.
+- `vercel.json` funksiyaları Stokholma (`arn1`) qoyur, çünki baza Sweden Central-dadır. Uzaq regionda hər sorğu gecikərdi.
+- Vercel-də disk yalnız oxumaq üçündür, ona görə paneldən şəkil yükləmə orada işləmir. Şəklin linkini yazmaq olar. Şəkil yükləmə öz serverdə (Docker) və ya ayrıca fayl saxlama qoşulanda işləyəcək.

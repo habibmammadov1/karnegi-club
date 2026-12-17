@@ -17,7 +17,8 @@ async function connect(): Promise<Runner> {
   const url = process.env.DATABASE_URL;
   if (url) {
     const postgres = (await import("postgres")).default;
-    const sql = postgres(url, { max: 5 });
+    // Vercel-də hər funksiya nüsxəsi öz qoşulmasını açır: bazanın qoşulma limitini doldurmamaq üçün 1
+    const sql = postgres(url, { max: process.env.VERCEL ? 1 : 5, idle_timeout: 20 });
     await sql.unsafe(SCHEMA);
     return (text, params) => sql.unsafe(text, params as never[]) as unknown as Promise<Row[]>;
   }

@@ -9,6 +9,9 @@ const MAX = 8 * 1024 * 1024;
 
 export async function POST(request: Request) {
   if (!(await currentUser())) return Response.json({ error: "Giriş tələb olunur." }, { status: 401 });
+  // Vercel-də disk yalnız oxumaq üçündür: şəkil yükləmə öz serverdə (Docker volume) işləyir
+  if (process.env.VERCEL)
+    return Response.json({ error: "Bu serverdə şəkil yükləmə hələ yoxdur. Şəklin linkini (məsələn /images/...) yazın." }, { status: 501 });
 
   const file = (await request.formData()).get("file");
   if (!(file instanceof File)) return Response.json({ error: "Fayl seçilməyib." }, { status: 400 });
