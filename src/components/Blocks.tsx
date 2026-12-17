@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import { getContent, ui } from "@/content";
+import { loadContent } from "@/content/store";
 import { lp, type Lang } from "@/i18n";
 
 // Daxili səhifələrin başlıq hissəsi
@@ -23,8 +24,8 @@ export function PageHero({ lang, title, lead, crumbs = [] }: { lang: Lang; title
   );
 }
 
-export function ProgramList({ lang }: { lang: Lang }) {
-  const { programs } = getContent(lang);
+export async function ProgramList({ lang }: { lang: Lang }) {
+  const { programs } = await loadContent(lang);
   return (
     <ol className="programs">
       {programs.map((p) => (
@@ -55,8 +56,8 @@ function initials(name: string) {
     .toUpperCase();
 }
 
-export function ReviewCards({ lang, limit }: { lang: Lang; limit?: number }) {
-  const { reviews } = getContent(lang);
+export async function ReviewCards({ lang, limit }: { lang: Lang; limit?: number }) {
+  const { reviews } = await loadContent(lang);
   const t = ui[lang].blocks;
   return (
     <ul className="rgrid">

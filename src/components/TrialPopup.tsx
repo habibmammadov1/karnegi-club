@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getContent, ui } from "@/content";
-import { useLang } from "@/components/LangProvider";
+import { ui } from "@/content";
+import { useContent, useLang } from "@/components/LangProvider";
+import { submitLead } from "@/lib/leads";
 
 // Sayt açılandan bir müddət sonra yuxarıdan düşən "pulsuz sınaq dərsi" pəncərəsi.
 // Bağlanandan və ya göndəriləndən sonra eyni ziyarətdə yenidən açılmır.
@@ -25,10 +26,12 @@ function remember(value: "1" | "sent") {
 
 export default function TrialPopup() {
   const lang = useLang();
-  const { trial } = getContent(lang);
+  const { trial } = useContent();
   const t = ui[lang];
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const first = useRef<HTMLInputElement | null>(null);
   const lastFocus = useRef<Element | null>(null);
 
@@ -95,9 +98,13 @@ export default function TrialPopup() {
             <p className="trial__text">{trial.text}</p>
             <form
               className="trial__form"
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                // Statik versiya: məlumat hələ heç yerə göndərilmir (PostgreSQL mərhələsində qoşulacaq)
+                setBusy(true);
+                const ok = await submitLead("trial", lang, new FormData(e.currentTarget)).catch(() => false);
+                setBusy(false);
+                setFailed(!ok);
+                if (!ok) return;
                 setSent(true);
                 remember("sent");
               }}
@@ -116,7 +123,12 @@ export default function TrialPopup() {
                 <span>{t.trial.phone}</span>
                 <input name="phone" type="tel" required autoComplete="tel" placeholder="+994" pattern="[\d\s\+\(\)\-]{7,}" />
               </label>
-              <button type="submit" className="btn btn--blue btn--wide">
+              {failed && (
+                <p className="form__error" role="alert">
+                  {t.form.error}
+                </p>
+              )}
+              <button type="submit" className="btn btn--blue btn--wide" disabled={busy}>
                 {trial.button}
               </button>
             </form>

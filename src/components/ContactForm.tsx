@@ -1,14 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { getContent, ui } from "@/content";
-import { useLang } from "@/components/LangProvider";
+import { ui } from "@/content";
+import { useContent, useLang } from "@/components/LangProvider";
+import { submitLead } from "@/lib/leads";
 
 export default function ContactForm() {
   const lang = useLang();
-  const { programs } = getContent(lang);
+  const { programs } = useContent();
   const t = ui[lang].form;
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   if (sent)
     return (
@@ -24,10 +27,13 @@ export default function ContactForm() {
   return (
     <form
       className="form"
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        // Statik versiya: müraciətlər hələ heç yerə göndərilmir (PostgreSQL mərhələsində qoşulacaq)
-        setSent(true);
+        setBusy(true);
+        const ok = await submitLead("contact", lang, new FormData(e.currentTarget)).catch(() => false);
+        setBusy(false);
+        setFailed(!ok);
+        if (ok) setSent(true);
       }}
     >
       <label className="field">
@@ -52,7 +58,12 @@ export default function ContactForm() {
           <option value="korporativ">{t.corporate}</option>
         </select>
       </label>
-      <button type="submit" className="btn btn--blue btn--wide">
+      {failed && (
+        <p className="form__error" role="alert">
+          {t.error}
+        </p>
+      )}
+      <button type="submit" className="btn btn--blue btn--wide" disabled={busy}>
         {t.submit}
       </button>
     </form>

@@ -1,12 +1,12 @@
 "use client";
 
-import { getContent, ui } from "@/content";
-import { useLang } from "@/components/LangProvider";
+import { ui } from "@/content";
+import { useContent, useLang } from "@/components/LangProvider";
 
 // Aşağı sağ küncdəki WhatsApp düyməsi: hazır mesajla (seçilmiş dildə) söhbəti açır
 export default function WhatsAppButton() {
   const lang = useLang();
-  const { site } = getContent(lang);
+  const { site } = useContent();
   const href = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(site.whatsapp.message)}`;
   return (
     <a className="wa" href={href} target="_blank" rel="noopener" aria-label={ui[lang].whatsapp}>

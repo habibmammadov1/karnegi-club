@@ -7,6 +7,7 @@ import HeroVideo from "@/components/HeroVideo";
 import Promo from "@/components/Promo";
 import { ClientLogos, CtaBand, ProgramList, ReviewCards } from "@/components/Blocks";
 import { getContent, ui } from "@/content";
+import { loadContent } from "@/content/store";
 import { langFrom, lp, pageMeta } from "@/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const lang = await langFrom(params);
-  const { facts, heroVideo, photos, site, stories, trainer } = getContent(lang);
+  const { facts, heroVideo, photos, site, stories, trainer } = await loadContent(lang);
   const t = ui[lang].home;
 
   const jsonLd = {

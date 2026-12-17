@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CtaBand, PageHero } from "@/components/Blocks";
 import { EventsGrid } from "@/components/Events";
 import { getContent, ui } from "@/content";
+import { loadContent } from "@/content/store";
 import { langFrom, lp, pageMeta } from "@/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 export default async function EventsPage({ params }: { params: Promise<{ lang: string }> }) {
   const lang = await langFrom(params);
-  const { events, site } = getContent(lang);
+  const { events, site } = await loadContent(lang);
   const t = ui[lang].pages.events;
   return (
     <>

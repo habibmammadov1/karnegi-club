@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ContactForm from "@/components/ContactForm";
 import { az, getContent, ui } from "@/content";
+import { loadContent } from "@/content/store";
 import { langFrom, lp, pageMeta } from "@/i18n";
 
 type Params = Promise<{ lang: string; slug: string }>;
@@ -15,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const lang = await langFrom(params);
-  const p = getContent(lang).programs.find((x) => x.slug === slug);
+  const p = (await loadContent(lang)).programs.find((x) => x.slug === slug);
   if (!p) return {};
   return pageMeta(lang, `/telimler/${p.slug}`, ui[lang].pages.program.metaTitle(p.title), p.lead);
 }
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function ProgramPage({ params }: { params: Params }) {
   const { slug } = await params;
   const lang = await langFrom(params);
-  const { programs, site } = getContent(lang);
+  const { programs, site } = await loadContent(lang);
   const p = programs.find((x) => x.slug === slug);
   if (!p) notFound();
   const t = ui[lang].pages.program;

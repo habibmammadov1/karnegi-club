@@ -3,8 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { EventItem } from "@/content/site";
-import { getContent, ui } from "@/content";
-import { useLang } from "@/components/LangProvider";
+import { ui } from "@/content";
+import { useContent, useLang } from "@/components/LangProvider";
 import { stripLang } from "@/i18n";
 
 // Tədbir pəncərəsi: şəkil, məlumat və keçid linki
@@ -94,7 +94,7 @@ function useEventModal() {
 // Ekranın sağ tərəfində dayanan tədbir kartları
 export function EventsFloat() {
   const lang = useLang();
-  const { events } = getContent(lang);
+  const { events } = useContent();
   const t = ui[lang].events;
   const pathname = stripLang(usePathname());
   const [hidden, setHidden] = useState(false);
@@ -145,7 +145,7 @@ export function EventsFloat() {
 // Tədbirlər səhifəsindəki böyük kartlar
 export function EventsGrid() {
   const lang = useLang();
-  const { events } = getContent(lang);
+  const { events } = useContent();
   const t = ui[lang].events;
   const { show, modal } = useEventModal();
   return (

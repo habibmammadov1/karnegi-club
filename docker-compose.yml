@@ -4,6 +4,10 @@ services:
     ports:
       - "3000:3000"
     env_file: .env
+    environment:
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - uploads:/app/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -23,3 +27,4 @@ services:
 
 volumes:
   pgdata:
+  uploads:

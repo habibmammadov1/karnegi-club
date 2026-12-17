@@ -13,3 +13,7 @@ next-env.d.ts
 Thumbs.db
 .vscode/
 .idea/
+
+# Lokal baza (PGlite) və yüklənən şəkillər
+/.data
+/uploads

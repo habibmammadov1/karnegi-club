@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { CtaBand, PageHero } from "@/components/Blocks";
 import { getContent, ui } from "@/content";
+import { loadContent } from "@/content/store";
 import { langFrom, pageMeta } from "@/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 export default async function GalleryPage({ params }: { params: Promise<{ lang: string }> }) {
   const lang = await langFrom(params);
-  const { gallery } = getContent(lang);
+  const { gallery } = await loadContent(lang);
   const t = ui[lang].pages.gallery;
   return (
     <>

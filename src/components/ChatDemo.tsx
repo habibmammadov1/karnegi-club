@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getContent, type Content } from "@/content";
-import { useLang } from "@/components/LangProvider";
+import type { Content } from "@/content";
+import { useContent, useLang } from "@/components/LangProvider";
 import { lp, type Lang } from "@/i18n";
 
 // DEMO: süni intellekt köməkçisinin görünüşü. Cavablar hələlik açar sözlərə görə hazır mətnlərdir,
@@ -70,15 +70,15 @@ const FALLBACK: Record<Lang, (l: Lang) => Omit<Msg, "from">> = {
   ru: (l) => ({ text: "Я могу передать этот вопрос нашей команде. Для быстрого ответа напишите в WhatsApp или заполните форму заявки.", link: { label: "Оставить заявку", href: lp(l, "/elaqe#muraciet") } }),
 };
 
-function reply(q: string, lang: Lang): Msg {
+function reply(q: string, lang: Lang, c: Content): Msg {
   const t = q.toLocaleLowerCase(lang);
-  const c = getContent(lang);
   const rule = RULES[lang].find((r) => r.keys.some((k) => t.includes(k)));
   return { from: "bot", ...(rule ? rule.answer(c, lang) : FALLBACK[lang](lang)) };
 }
 
 export default function ChatDemo() {
   const lang = useLang();
+  const content = useContent();
   const tx = TEXT[lang];
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([{ from: "bot", text: tx.hello }]);
@@ -106,7 +106,7 @@ export default function ChatDemo() {
     setText("");
     setTyping(true);
     window.setTimeout(() => {
-      setMsgs((m) => [...m, reply(v, lang)]);
+      setMsgs((m) => [...m, reply(v, lang, content)]);
       setTyping(false);
     }, 900);
   };

@@ -27,6 +27,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Next-in daxili ünvanları (_next, __nextjs...), public faylları (nöqtəli adlar) və api istisnadır
-  matcher: ["/((?!_next|__next|api|images/|video/|.*\\..*).*)"],
+  // Next-in daxili ünvanları (_next, __nextjs...), public faylları (nöqtəli adlar), api, admin panel
+  // və yüklənən şəkillər (/uploads) istisnadır
+  matcher: ["/((?!_next|__next|api|admin|uploads/|images/|video/|.*\\..*).*)"],
 };

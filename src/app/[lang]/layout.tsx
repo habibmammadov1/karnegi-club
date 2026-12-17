@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import "../globals.css";
 import Motion from "@/components/Motion";
 import { LangProvider } from "@/components/LangProvider";
+import { loadContent } from "@/content/store";
 import { getContent, ui } from "@/content";
 import { isLang, langFrom, locales, pageMeta } from "@/i18n";
 
@@ -43,6 +44,10 @@ const gilroy = localFont({
 
 export const viewport: Viewport = { themeColor: "#018BCF" };
 
+// Build zamanı baza əlçatan olmaya bilər (Docker build). Səhifələr 5 dəqiqədən bir bazadakı
+// məzmunla yenilənir; admin paneldə yadda saxlayanda isə dərhal.
+export const revalidate = 300;
+
 export default async function RootLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
@@ -60,7 +65,7 @@ export default async function RootLayout({ children, params }: { children: React
         />
       </head>
       <body>
-        <LangProvider lang={lang}>
+        <LangProvider lang={lang} content={await loadContent(lang)}>
           {children}
           <Motion />
         </LangProvider>

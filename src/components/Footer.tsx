@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getContent, ui } from "@/content";
+import { ui } from "@/content";
+import { loadContent } from "@/content/store";
 import { lp, type Lang } from "@/i18n";
 import SocialIcon, { socialLabels, type SocialName } from "@/components/SocialIcon";
 
-export default function Footer({ lang }: { lang: Lang }) {
-  const { nav, programs, site } = getContent(lang);
+export default async function Footer({ lang }: { lang: Lang }) {
+  const { nav, programs, site } = await loadContent(lang);
   const t = ui[lang];
   return (
     <footer className="footer">

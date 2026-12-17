@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { getContent, ui } from "@/content";
+import { ui } from "@/content";
 import type { NavItem } from "@/content/site";
-import { useLang } from "@/components/LangProvider";
+import { useContent, useLang } from "@/components/LangProvider";
 import { lp, stripLang } from "@/i18n";
 
 const tel = (p: string) => `tel:${p.replace(/\s/g, "")}`;
@@ -20,7 +20,7 @@ function isActive(pathname: string, item: NavItem) {
 
 export default function Header() {
   const lang = useLang();
-  const { nav, site } = getContent(lang);
+  const { nav, site } = useContent();
   const t = ui[lang];
   const fullPath = usePathname();
   // Aktiv bəndi tapmaq üçün dil prefiksi olmayan ünvan

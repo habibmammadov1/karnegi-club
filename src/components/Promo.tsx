@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getContent, ui } from "@/content";
-import { useLang } from "@/components/LangProvider";
+import { ui } from "@/content";
+import { useContent, useLang } from "@/components/LangProvider";
 import { lp } from "@/i18n";
 
 // Story-lərdən sonra görünən endirim banneri. Bitmə tarixindən sonra özü gizlənir.
 export default function Promo() {
   const lang = useLang();
-  const { promo } = getContent(lang);
+  const { promo } = useContent();
   const t = ui[lang].promo;
   const [expired, setExpired] = useState(false);
 
