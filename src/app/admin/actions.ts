@@ -1,5 +1,6 @@
 "use server";
 
+import { timingSafeEqual } from "node:crypto";
 import { revalidatePath, updateTag } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -62,6 +63,33 @@ export async function setupFirstAdmin(_: FormState, form: FormData): Promise<For
     [res.email, res.name, await hashPassword(res.password)],
   );
   await audit(user.id, "İlk admin yaradıldı", res.email);
+  await startSession(user.id);
+  redirect("/admin");
+}
+
+// "Şifrəni unutdum": email + serverdəki ADMIN_SETUP_CODE + yeni şifrə.
+// Email göndərmə servisi lazım deyil; kodu yalnız Vercel-ə çıxışı olan (sahib) bilir.
+// Kod səhv olanda giriş cəhdi kimi sayılır (15 dəqiqədə 10 cəhd).
+export async function recoverPassword(_: FormState, form: FormData): Promise<FormState> {
+  const ip = await clientIp();
+  if (loginBlocked(ip)) return { error: "Çox sayda uğursuz cəhd. 15 dəqiqə sonra yenidən yoxlayın." };
+  const code = process.env.ADMIN_SETUP_CODE;
+  if (!code) return { error: "Serverdə ADMIN_SETUP_CODE təyin edilməyib. Onu Vercel-ə əlavə edin." };
+  const password = String(form.get("password") ?? "");
+  if (password.length < 10) return { error: "Yeni şifrə ən azı 10 simvol olmalıdır." };
+  if (password !== form.get("confirm")) return { error: "Yeni şifrələr eyni deyil." };
+
+  const given = Buffer.from(str(form, "code"));
+  const codeOk = given.length === Buffer.byteLength(code) && timingSafeEqual(given, Buffer.from(code));
+  const [user] = await query<{ id: number }>("SELECT id FROM users WHERE email = $1", [str(form, "email").toLowerCase()]);
+  if (!codeOk || !user) {
+    loginFailed(ip);
+    return { error: "Email və ya bərpa kodu yanlışdır." };
+  }
+  loginSucceeded(ip);
+  await query("UPDATE users SET password_hash = $2 WHERE id = $1", [user.id, await hashPassword(password)]);
+  await query("DELETE FROM sessions WHERE user_id = $1", [user.id]);
+  await audit(user.id, "Şifrə bərpa kodu ilə dəyişdirildi", str(form, "email").toLowerCase());
   await startSession(user.id);
   redirect("/admin");
 }

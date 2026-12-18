@@ -6,9 +6,9 @@
 
 | Bölmə | Nə edir |
 | --- | --- |
-| Müraciətlər | Əlaqə formasından və sınaq dərsi pəncərəsindən gələn müraciətlər. Status: yeni → zəng edildi → yazıldı / imtina. Qeyd yazmaq olur. |
+| Müraciətlər | Əlaqə formasından və sınaq dərsi pəncərəsindən gələn müraciətlər. Status: yeni → zəng edildi → yazıldı / imtina. Qeyd yazmaq olur. **Excel-ə yüklə** düyməsi seçilmiş filtrə uyğun CSV verir. |
 | Təlimlər | Siyahı, əlavə et, redaktə et, sil. Mətnlər AZ və RU. |
-| Tədbirlər | Afişa, tarix, saat, məkan, təsvir, link. |
+| Tədbirlər | Afişa, tarix və başlama saatı, məkan, təsvir, link. Tədbir günü (Bakı vaxtı ilə) bitəndə saytdan özü gizlənir. |
 | Endirim və sınaq dərsi | Endirim banneri (faiz, mətnlər, bitmə tarixi) və sınaq dərsi pəncərəsi (mətnlər, gecikmə). |
 | Rəylər | Mətn, ad, vəzifə, foto, video linki. |
 | Story-lər | Dairə (şəkil və ya qısa mətn) və slaydlar. |
@@ -31,6 +31,11 @@
 2. `docker compose up -d --build`
 3. `/admin/giris` səhifəsini açın. Bazada istifadəçi yoxdursa, ilk admin yaratma forması çıxır və `ADMIN_SETUP_CODE` soruşulur.
 4. Digər işçiləri **İstifadəçilər** bölməsindən əlavə edin.
+
+## Şifrəni unutduqda
+
+- **Redaktor:** admin onun şifrəsini **İstifadəçilər** bölməsindən yeniləyir.
+- **Admin:** girişdəki **Şifrəni unutmusunuz?** linki → email, bərpa kodu (`ADMIN_SETUP_CODE`) və yeni şifrə. Köhnə sessiyalar bağlanır, dəyişiklik tarixçəyə yazılır. Kod səhv olanda giriş cəhdi kimi sayılır (15 dəqiqədə 10 cəhd).
 
 Lokalda (`npm run dev`) heç nə lazım deyil: baza `~/.karnegi-club/pglite`-də özü yaranır, kod soruşulmur.
 

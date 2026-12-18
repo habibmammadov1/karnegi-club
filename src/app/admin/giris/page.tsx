@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { query } from "@/db";
 import { currentUser } from "@/lib/auth";
@@ -56,6 +57,11 @@ export default async function LoginPage() {
               <input name="password" type="password" required autoComplete="current-password" />
             </label>
           </ActionForm>
+        )}
+        {!setup && (
+          <p className="auth__alt">
+            <Link href="/admin/sifre-berpa">Şifrəni unutmusunuz?</Link>
+          </p>
         )}
       </div>
     </main>

@@ -1,9 +1,26 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { ui } from "@/content";
 import { useContent, useLang } from "@/components/LangProvider";
 import { submitLead } from "@/lib/leads";
+import { lp } from "@/i18n";
+
+// Formaların altındakı "göndərməklə məxfilik siyasəti ilə razılaşırsınız" sətri
+export function PrivacyConsent() {
+  const lang = useLang();
+  const t = ui[lang].privacy;
+  return (
+    <p className="form__consent">
+      {t.consent}{" "}
+      <Link href={lp(lang, "/mexfilik")} target="_blank">
+        {t.consentLink}
+      </Link>
+      .
+    </p>
+  );
+}
 
 export default function ContactForm() {
   const lang = useLang();
@@ -66,6 +83,7 @@ export default function ContactForm() {
       <button type="submit" className="btn btn--blue btn--wide" disabled={busy}>
         {t.submit}
       </button>
+      <PrivacyConsent />
     </form>
   );
 }

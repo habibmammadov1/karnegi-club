@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const { site, programs } = az;
   const paths: { path: string; priority: number; freq: "weekly" | "monthly" }[] = [
     { path: "/", priority: 1, freq: "weekly" },
-    ...["/telimler", "/korporativ", "/fikirler", "/tedbirler", "/qalereya", "/videobloq", "/haqqimizda", "/elaqe"].map((path) => ({ path, priority: 0.7, freq: "monthly" as const })),
+    ...["/telimler", "/korporativ", "/fikirler", "/tedbirler", "/qalereya", "/videobloq", "/haqqimizda", "/elaqe", "/mexfilik"].map((path) => ({ path, priority: 0.7, freq: "monthly" as const })),
     ...programs.map((p) => ({ path: `/telimler/${p.slug}`, priority: 0.8, freq: "monthly" as const })),
   ];
   return paths.flatMap(({ path, priority, freq }) =>

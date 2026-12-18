@@ -1,0 +1,26 @@
+# Hər push və pull request-də: tiplərin yoxlanması və production build.
+# Xəta olsa GitHub-da qırmızı işarə çıxır və email gəlir; Vercel-ə düşməzdən əvvəl görünür.
+name: CI
+
+on:
+  push:
+    branches: [main, admin-panel]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build

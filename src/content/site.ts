@@ -235,6 +235,8 @@ export type EventItem = {
   kind: string;
   title: string;
   short: string; // kiçik kartdakı qısa ad
+  // Başlama vaxtı. Varsa, "date" bundan qurulur və tədbir günü bitəndə tədbir saytdan gizlənir.
+  startsAt?: string;
   date: string;
   time: string;
   place: string;
@@ -251,6 +253,7 @@ export const events: EventItem[] = [
     kind: "Forum",
     title: "Ailə Münasibətləri Forumu — AMF 2026",
     short: "Ailə Münasibətləri Forumu",
+    startsAt: "2026-11-15T15:00:00+04:00",
     date: "15 noyabr",
     time: "15:00–18:00",
     place: "Avropa Azərbaycan Məktəbi (800 nəfərlik zal)",
@@ -269,6 +272,7 @@ export const events: EventItem[] = [
     kind: "Radio efiri",
     title: "Xəzər FM-də “Biznes adamı” verilişi",
     short: "Xəzər FM: “Biznes adamı”",
+    startsAt: "2026-11-11T17:00:00+04:00",
     date: "11 noyabr",
     time: "17:00–18:00",
     place: "Xəzər FM 103",

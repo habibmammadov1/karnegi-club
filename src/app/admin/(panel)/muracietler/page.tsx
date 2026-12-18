@@ -28,6 +28,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
   const { programs } = await loadContent("az");
   const names = { ...Object.fromEntries(programs.map((p) => [p.slug, p.title])), korporativ: "Korporativ təlim" };
   const href = (s?: string) => `/admin/muracietler${s ? `?status=${s}` : ""}`;
+  const csvQuery = new URLSearchParams({ ...(filter && { status: filter }), ...(q.trim() && { q: q.trim() }) }).toString();
 
   return (
     <>
@@ -43,6 +44,11 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
             <input name="q" defaultValue={q} placeholder="Ad və ya telefon" style={{ width: 220 }} />
           </label>
           <button className="btn btn--ghost">Axtar</button>
+          {total > 0 && (
+            <a className="btn btn--ghost" href={`/admin/muracietler/csv${csvQuery && `?${csvQuery}`}`} download>
+              Excel-ə yüklə
+            </a>
+          )}
         </form>
       </div>
 

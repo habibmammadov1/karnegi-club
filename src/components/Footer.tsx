@@ -63,7 +63,10 @@ export default async function Footer({ lang }: { lang: Lang }) {
           </ul>
         </div>
       </div>
-      <div className="wrap footer__base">© {new Date().getFullYear()} {site.legalName}</div>
+      <div className="wrap footer__base">
+        © {new Date().getFullYear()} {site.legalName}
+        <Link href={lp(lang, "/mexfilik")}>{t.privacy.link}</Link>
+      </div>
     </footer>
   );
 }

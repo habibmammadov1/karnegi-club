@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ui } from "@/content";
 import { useContent, useLang } from "@/components/LangProvider";
 import { submitLead } from "@/lib/leads";
+import { PrivacyConsent } from "@/components/ContactForm";
 
 // Sayt açılandan bir müddət sonra yuxarıdan düşən "pulsuz sınaq dərsi" pəncərəsi.
 // Bağlanandan və ya göndəriləndən sonra eyni ziyarətdə yenidən açılmır.
@@ -131,6 +132,7 @@ export default function TrialPopup() {
               <button type="submit" className="btn btn--blue btn--wide" disabled={busy}>
                 {trial.button}
               </button>
+              <PrivacyConsent />
             </form>
             <p className="trial__fine">{trial.fine}</p>
           </>

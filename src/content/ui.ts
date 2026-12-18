@@ -103,6 +103,7 @@ const azUi = {
   },
 
   promo: { aria: "Endirim", word: "endirim" },
+  privacy: { link: "Məxfilik siyasəti", consent: "Göndərməklə", consentLink: "məxfilik siyasəti ilə razılaşırsınız" },
   whatsapp: "WhatsApp ilə yazın",
   trial: { firstName: "Ad", lastName: "Soyad", phone: "Telefon", doneTitle: "Qeydiyyatınız alındı!" },
 
@@ -277,6 +278,7 @@ const ruUi: Ui = {
   },
 
   promo: { aria: "Скидка", word: "скидка" },
+  privacy: { link: "Политика конфиденциальности", consent: "Отправляя форму, вы соглашаетесь с", consentLink: "политикой конфиденциальности" },
   whatsapp: "Написать в WhatsApp",
   trial: { firstName: "Имя", lastName: "Фамилия", phone: "Телефон", doneTitle: "Вы записаны!" },
 
