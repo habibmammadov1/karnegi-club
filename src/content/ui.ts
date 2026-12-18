@@ -85,7 +85,6 @@ const azUi = {
     doneTitle: "Müraciətiniz qəbul edildi",
     doneText: "Komandamız qısa zamanda sizinlə əlaqə saxlayacaq.",
     error: "Göndərmək alınmadı. Bir az sonra yenidən cəhd edin və ya WhatsApp-a yazın.",
-    again: "Yeni müraciət",
   },
 
   video: { play: "Videonu davam etdir", pause: "Videonu dayandır", soundOn: "Səsi aç", soundOff: "Səsi bağla" },
@@ -260,7 +259,6 @@ const ruUi: Ui = {
     doneTitle: "Ваша заявка принята",
     doneText: "Наша команда скоро свяжется с вами.",
     error: "Не удалось отправить. Попробуйте чуть позже или напишите в WhatsApp.",
-    again: "Новая заявка",
   },
 
   video: { play: "Продолжить видео", pause: "Остановить видео", soundOn: "Включить звук", soundOff: "Выключить звук" },
