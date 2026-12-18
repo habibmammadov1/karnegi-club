@@ -38,6 +38,8 @@ CREATE TABLE IF NOT EXISTS content (
   updated_at timestamptz NOT NULL DEFAULT now(),
   updated_by integer REFERENCES users(id) ON DELETE SET NULL
 );
+-- Köhnə xəta: postgres.js ilə JSON iki dəfə kodlanıb mətn kimi yazılırdı. Belə sətirləri obyektə qaytarır.
+UPDATE content SET data = (data #>> '{}')::jsonb WHERE jsonb_typeof(data) = 'string';
 
 CREATE TABLE IF NOT EXISTS audit_log (
   id         serial PRIMARY KEY,

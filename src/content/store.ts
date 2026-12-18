@@ -15,7 +15,7 @@ const readDocs = unstable_cache(
     const rows = await query<{ key: string; data: unknown }>("SELECT key, data FROM content");
     return Object.fromEntries(rows.map((r) => [r.key, r.data])) as Record<string, unknown>;
   },
-  ["content-docs"],
+  ["content-docs-v2"],
   { tags: [CONTENT_TAG] },
 );
 

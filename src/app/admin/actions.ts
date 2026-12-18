@@ -139,7 +139,7 @@ export async function saveSection(key: string, data: unknown): Promise<FormState
   }
 
   await query(
-    `INSERT INTO content (key, data, updated_at, updated_by) VALUES ($1, $2, now(), $3)
+    `INSERT INTO content (key, data, updated_at, updated_by) VALUES ($1, $2::text::jsonb, now(), $3)
      ON CONFLICT (key) DO UPDATE SET data = EXCLUDED.data, updated_at = now(), updated_by = EXCLUDED.updated_by`,
     [key, JSON.stringify(data), user.id],
   );
