@@ -1562,7 +1562,9 @@ img {
   opacity: 0.6;
 }
 .footer__base a {
-  margin-left: 16px;
+  display: block;
+  width: fit-content;
+  margin-top: 8px;
   color: inherit;
 }
 .footer__base a:hover {
