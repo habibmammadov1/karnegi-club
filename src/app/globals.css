@@ -1578,6 +1578,44 @@ img {
   outline-offset: 6px;
 }
 
+/* ---------- Endirim lenti: yuxarı solda, header-in altından çıxır (header-in içindədir) ---------- */
+.promo-ribbon {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  z-index: -1;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 9px 30px 9px 16px;
+  background: linear-gradient(115deg, #0a77b8 0%, var(--blue) 55%, #27adea 100%);
+  color: var(--white);
+  font-family: var(--font-gilroy), "Gilroy", var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%);
+  filter: drop-shadow(0 8px 14px rgba(1, 110, 170, 0.35));
+  animation: ribbon-in 0.6s var(--ease, ease) 1.2s both;
+  transition: padding-left 0.2s var(--ease, ease);
+}
+.promo-ribbon b {
+  font-size: 18px;
+  font-weight: 800;
+}
+.promo-ribbon:hover {
+  padding-left: 22px;
+}
+.promo-ribbon:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+@keyframes ribbon-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
 /* ---------- Endirim banneri (şrift: Gilroy) ---------- */
 .promo-wrap {
   padding-top: clamp(18px, 2.4vw, 28px);

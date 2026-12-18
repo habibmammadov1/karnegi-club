@@ -6,21 +6,43 @@ import { ui } from "@/content";
 import { useContent, useLang } from "@/components/LangProvider";
 import { lp } from "@/i18n";
 
+function useExpired(endsAt: string) {
+  const [expired, setExpired] = useState(false);
+  useEffect(() => {
+    setExpired(Date.now() > new Date(endsAt).getTime());
+  }, [endsAt]);
+  return expired;
+}
+
+// Yuxarı solda çıxan endirim lenti. Vuranda ana səhifədəki bannerə aparır.
+export function PromoRibbon() {
+  const lang = useLang();
+  const { promo } = useContent();
+  if (useExpired(promo.endsAt)) return null;
+  return (
+    <Link href={`${lp(lang, "/")}#endirim`} className="promo-ribbon" aria-label={promo.title}>
+      <b>{promo.percent}</b> {ui[lang].promo.word}
+    </Link>
+  );
+}
+
 // Story-lərdən sonra görünən endirim banneri. Bitmə tarixindən sonra özü gizlənir.
 export default function Promo() {
   const lang = useLang();
   const { promo } = useContent();
   const t = ui[lang].promo;
-  const [expired, setExpired] = useState(false);
 
+  const expired = useExpired(promo.endsAt);
+
+  // Lentdən başqa səhifədən gələndə (/#endirim) Next.js bannerə sürüşdürmür
   useEffect(() => {
-    setExpired(Date.now() > new Date(promo.endsAt).getTime());
-  }, [promo.endsAt]);
+    if (location.hash === "#endirim") document.getElementById("endirim")?.scrollIntoView({ behavior: "smooth" });
+  }, []);
 
   if (expired) return null;
 
   return (
-    <section className="wrap promo-wrap" aria-label={t.aria}>
+    <section className="wrap promo-wrap" id="endirim" aria-label={t.aria}>
       <div className="promo">
         <div className="promo__main">
           <p className="promo__kicker">{promo.kicker}</p>

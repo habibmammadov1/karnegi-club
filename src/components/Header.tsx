@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { ui } from "@/content";
 import type { NavItem } from "@/content/site";
 import { useContent, useLang } from "@/components/LangProvider";
+import { PromoRibbon } from "@/components/Promo";
 import { lp, stripLang } from "@/i18n";
 
 const tel = (p: string) => `tel:${p.replace(/\s/g, "")}`;
@@ -184,6 +185,7 @@ export default function Header() {
             </ul>
           </nav>
         </div>
+        <PromoRibbon />
       </header>
     </>
   );
