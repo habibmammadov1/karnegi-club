@@ -2716,6 +2716,20 @@ img {
   border-radius: var(--r-lg);
   background: var(--mist);
 }
+.map--off {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(1, 139, 207, 0.12), transparent 55%),
+    repeating-linear-gradient(45deg, transparent 0 22px, rgba(6, 58, 90, 0.04) 22px 23px),
+    var(--mist);
+}
+.map--off small {
+  font-size: 13px;
+  opacity: 0.6;
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1020px) {

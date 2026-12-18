@@ -5,7 +5,7 @@ import { langFrom, pageMeta, type Lang } from "@/i18n";
 
 // Məxfilik siyasəti: saytdakı formalarla hansı məlumatın toplandığı və necə istifadə olunduğu.
 
-const UPDATED = "2026-12-18";
+const UPDATED = "2026-12-18"; // mətni dəyişəndə yeniləyin
 
 const text: Record<Lang, { title: string; lead: string; updated: string; blocks: { h: string; p: string[] }[] }> = {
   az: {
@@ -32,6 +32,14 @@ const text: Record<Lang, { title: string; lead: string; updated: string; blocks:
         p: [
           "Məlumat qorunan serverdə saxlanılır. Ona yalnız Karnegi Klubun səlahiyyətli əməkdaşları şifrə ilə daxil olur.",
           "Müraciətiniz artıq lazım olmadıqda və ya siz istədikdə silinir.",
+        ],
+      },
+      {
+        h: "Cookie və brauzer yaddaşı",
+        p: [
+          "Sayt ziyarətçilər üçün cookie qoymur və reklam və ya analitika izləyicilərindən istifadə etmir.",
+          "Brauzerinizin yaddaşında (localStorage) yalnız sınaq dərsi pəncərəsinin artıq göstərildiyi qeyd olunur ki, o, təkrar açılmasın.",
+          "Əlaqə səhifəsindəki Google Maps xəritəsi yalnız siz “Xəritəni göstər” düyməsinə basdıqda yüklənir. Bundan sonra Google öz qaydalarına uyğun cookie qoya bilər.",
         ],
       },
       {
@@ -66,6 +74,14 @@ const text: Record<Lang, { title: string; lead: string; updated: string; blocks:
         p: [
           "Данные хранятся на защищённом сервере. Доступ к ним по паролю есть только у уполномоченных сотрудников Karnegi Klub.",
           "Заявка удаляется, когда она больше не нужна, или по вашему запросу.",
+        ],
+      },
+      {
+        h: "Cookie и память браузера",
+        p: [
+          "Сайт не устанавливает cookie для посетителей и не использует рекламные или аналитические трекеры.",
+          "В памяти браузера (localStorage) сохраняется только отметка о том, что окно пробного урока уже показывалось, чтобы оно не появлялось снова.",
+          "Карта Google Maps на странице контактов загружается только после нажатия кнопки «Показать карту». После этого Google может устанавливать cookie по своим правилам.",
         ],
       },
       {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Apply, PageHero } from "@/components/Blocks";
+import MapEmbed from "@/components/MapEmbed";
 import { getContent, ui } from "@/content";
 import { langFrom, pageMeta } from "@/i18n";
 
@@ -52,13 +53,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
             </div>
           </li>
         </ul>
-        <iframe
-          className="map"
-          title={t.mapTitle}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          src={`https://www.google.com/maps?q=Murtuza+Muxtarov+53,+Bak%C4%B1&hl=${lang}&output=embed`}
-        />
+        <MapEmbed title={t.mapTitle} src={`https://www.google.com/maps?q=Murtuza+Muxtarov+53,+Bak%C4%B1&hl=${lang}&output=embed`} />
       </section>
       <Apply lang={lang} title={t.applyTitle} text={t.applyText} />
     </>
