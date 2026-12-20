@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { loadContent } from "@/content/store";
+import { hit } from "@/lib/ratelimit";
 
 // Saytdakı çat köməkçisi: Google Gemini (pulsuz plan). Saytın bütün məzmunu (admin paneldə redaktə
 // olunan) hər sorğuda kontekst kimi verilir, ona görə cavablar sayta əsaslanır.
@@ -12,16 +13,6 @@ import { loadContent } from "@/content/store";
 export type ChatTurn = { from: "bot" | "user"; text: string };
 
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-
-// Bir IP-dən saatda 30 sual: pulsuz limiti bir nəfər tükətməsin
-const hits = new Map<string, number[]>();
-function tooMany(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 3600e3);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > 30;
-}
 
 // Şəkil/video yolları modelə lazım deyil, yalnız token yeyir
 const media = /\.(png|jpe?g|webp|avif|gif|svg|mp4|webm)$/i;
@@ -47,7 +38,8 @@ export async function askAssistant(lang: string, history: ChatTurn[]): Promise<s
   const key = process.env.GEMINI_API_KEY;
   if (!key) return null;
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
-  if (tooMany(ip)) return null;
+  // Bir IP-dən saatda 30 sual: pulsuz limiti bir nəfər tükətməsin
+  if (await hit(`chat:${ip}`, 30, 3600)) return null;
 
   // Son 12 mesaj, hər biri 600 simvola qədər; söhbət istifadəçi mesajı ilə başlamalıdır
   const turns = history.slice(-12).map((m) => ({ role: m.from === "user" ? "user" : "model", parts: [{ text: String(m.text).slice(0, 600) }] }));

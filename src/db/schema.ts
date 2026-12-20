@@ -48,4 +48,11 @@ CREATE TABLE IF NOT EXISTS audit_log (
   target     text NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+-- Sorğu limitləri (login, formalar, çat): hər açar üçün sayğac və sıfırlanma vaxtı
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key      text PRIMARY KEY,
+  n        integer NOT NULL,
+  reset_at timestamptz NOT NULL
+);
 `;

@@ -36,13 +36,13 @@ async function clientIp() {
 
 export async function login(_: FormState, form: FormData): Promise<FormState> {
   const ip = await clientIp();
-  if (loginBlocked(ip)) return { error: "Çox sayda uğursuz cəhd. 15 dəqiqə sonra yenidən yoxlayın." };
+  if (await loginBlocked(ip)) return { error: "Çox sayda uğursuz cəhd. 15 dəqiqə sonra yenidən yoxlayın." };
   const user = await verifyLogin(str(form, "email"), String(form.get("password") ?? ""));
   if (!user) {
-    loginFailed(ip);
+    await loginFailed(ip);
     return { error: "Email və ya şifrə yanlışdır." };
   }
-  loginSucceeded(ip);
+  await loginSucceeded(ip);
   await startSession(user.id);
   redirect("/admin");
 }
@@ -72,7 +72,7 @@ export async function setupFirstAdmin(_: FormState, form: FormData): Promise<For
 // Kod səhv olanda giriş cəhdi kimi sayılır (15 dəqiqədə 10 cəhd).
 export async function recoverPassword(_: FormState, form: FormData): Promise<FormState> {
   const ip = await clientIp();
-  if (loginBlocked(ip)) return { error: "Çox sayda uğursuz cəhd. 15 dəqiqə sonra yenidən yoxlayın." };
+  if (await loginBlocked(ip)) return { error: "Çox sayda uğursuz cəhd. 15 dəqiqə sonra yenidən yoxlayın." };
   const code = process.env.ADMIN_SETUP_CODE;
   if (!code) return { error: "Serverdə ADMIN_SETUP_CODE təyin edilməyib. Onu Vercel-ə əlavə edin." };
   const password = String(form.get("password") ?? "");
@@ -83,10 +83,10 @@ export async function recoverPassword(_: FormState, form: FormData): Promise<For
   const codeOk = given.length === Buffer.byteLength(code) && timingSafeEqual(given, Buffer.from(code));
   const [user] = await query<{ id: number }>("SELECT id FROM users WHERE email = $1", [str(form, "email").toLowerCase()]);
   if (!codeOk || !user) {
-    loginFailed(ip);
+    await loginFailed(ip);
     return { error: "Email və ya bərpa kodu yanlışdır." };
   }
-  loginSucceeded(ip);
+  await loginSucceeded(ip);
   await query("UPDATE users SET password_hash = $2 WHERE id = $1", [user.id, await hashPassword(password)]);
   await query("DELETE FROM sessions WHERE user_id = $1", [user.id]);
   await audit(user.id, "Şifrə bərpa kodu ilə dəyişdirildi", str(form, "email").toLowerCase());

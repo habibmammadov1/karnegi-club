@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { query } from "@/db";
+import { hit, over, reset } from "@/lib/ratelimit";
 
 // Admin panelə giriş: email + şifrə, sessiya httpOnly cookie-də.
 // Bazada tokenin özü yox, sha256-sı saxlanılır: baza sızsa belə sessiya oğurlanmır.
@@ -77,18 +78,7 @@ export async function audit(userId: number, action: string, target: string) {
   await query("INSERT INTO audit_log (user_id, action, target) VALUES ($1, $2, $3)", [userId, action, target]);
 }
 
-// Şifrə sınama hücumlarına qarşı: bir IP-dən 15 dəqiqədə 10 uğursuz cəhd
-const attempts = new Map<string, { n: number; until: number }>();
-
-export function loginBlocked(ip: string) {
-  const a = attempts.get(ip);
-  return !!a && a.n >= 10 && a.until > Date.now();
-}
-
-export function loginFailed(ip: string) {
-  const a = attempts.get(ip);
-  const fresh = !a || a.until < Date.now();
-  attempts.set(ip, { n: fresh ? 1 : a.n + 1, until: Date.now() + 15 * 60e3 });
-}
-
-export const loginSucceeded = (ip: string) => attempts.delete(ip);
+// Şifrə sınama hücumlarına qarşı: bir IP-dən 15 dəqiqədə 10 uğursuz cəhd (sayğac bazadadır)
+export const loginBlocked = (ip: string) => over(`login:${ip}`, 10);
+export const loginFailed = (ip: string) => hit(`login:${ip}`, 10, 15 * 60);
+export const loginSucceeded = (ip: string) => reset(`login:${ip}`);
