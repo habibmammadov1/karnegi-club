@@ -34,7 +34,7 @@ const azUi = {
       "natiqlik kursu", "diksiya kursu", "nitq kursu", "natiqlik təlimi", "diksiya təlimi", "nitq mədəniyyəti", "xarizmatik natiq",
       "şəxsi inkişaf kursları", "şəxsi inkişaf təlimləri", "fərdi inkişaf", "ritorika", "təlim mərkəzi", "treninq", "trening",
       "Bakıda natiqlik kursu", "Bakıda diksiya kursu", "Bakıda nitq kursu", "Bakıda təlimlər", "Azərbaycanda təlimlər",
-      "natiqlik kursu qiyməti", "diksiya kursu qiyməti", "korporativ təlim", "Karnegi Klub",
+      "natiqlik kursu qiyməti", "diksiya kursu qiyməti", "sertifikatlı təlimlər", "korporativ təlim", "Karnegi Klub",
     ],
     locale: "az_AZ",
   },
@@ -70,7 +70,7 @@ const azUi = {
     seoTitle: "Bakıda natiqlik, diksiya və nitq kursları",
     seoText: (programs: string) => [
       "Karnegi Klub 2011-ci ildən Bakıda fəaliyyət göstərən təlim mərkəzidir. Natiqlik kursu, nitq kursu və şəxsi inkişaf təlimləri ilə insanlara auditoriya qarşısında sərbəst və inamla danışmağı öyrədirik.",
-      "“Xarizmatik Natiq” treninqində ritorikanın əsasları, diksiya, nitqin sürəti və pauzalar, duruş, jestlər və göz kontaktı üzərində işləyirik. Təlimin 80 faizi təcrübədir: hər iştirakçı çıxış edir və rəy alır. Nitq mədəniyyəti və fərdi inkişaf burada nəzəriyyə yox, vərdişə çevrilir.",
+      "“Xarizmatik Natiq” treninqində ritorikanın əsasları, diksiya, nitqin sürəti və pauzalar, duruş, jestlər və göz kontaktı üzərində işləyirik. Təlimin 80 faizi təcrübədir: hər iştirakçı çıxış edir və rəy alır. Bütün açıq təlimlər sertifikatla bitir. Nitq mədəniyyəti və fərdi inkişaf burada nəzəriyyə yox, vərdişə çevrilir.",
       `Şəxsi inkişaf kurslarımız: ${programs}. Şirkətlər üçün ünsiyyət, təqdimat, satış və motivasiya üzrə korporativ təlimlər keçiririk.`,
     ],
     faqTitle: "Tez-tez verilən suallar",
@@ -82,6 +82,10 @@ const azUi = {
       {
         q: "Diksiya kursu varmı?",
         a: "Diksiya, nitqin sürəti, pauzalar və səs üzərində iş “Xarizmatik Natiq” təliminin əsas hissəsidir. Fərdi formatda da öyrənmək mümkündür.",
+      },
+      {
+        q: "Təlim sonunda sertifikat verilir?",
+        a: "Bəli. Bütün açıq təlimlərimiz sertifikatla bitir: təlimi tamamlayan hər iştirakçı Karnegi Klubun sertifikatını alır.",
       },
       {
         q: "Natiqlik kursu kimlər üçündür?",
@@ -141,7 +145,7 @@ const azUi = {
     programs: {
       title: "Təlimlər",
       lead: "Açıq qruplarda, fərdi və korporativ formatda keçirilir. Təlimin 80 faizi təcrübədir: hər iştirakçı dəfələrlə çıxış edir.",
-      meta: "Bakıda natiqlik, nitq və şəxsi inkişaf təlimləri: Xarizmatik Natiq, Beyin Xəritəsi, İdeyalar Generatoru, Time Management, Effektiv Satış, Stressin idarə edilməsi.",
+      meta: "Bakıda sertifikatlı natiqlik, nitq və şəxsi inkişaf təlimləri: Xarizmatik Natiq, Beyin Xəritəsi, İdeyalar Generatoru, Time Management, Effektiv Satış, Stressin idarə edilməsi.",
       also: "Həmçinin",
       practiceTitle: "Təlimdə çox danışırsınız. Biz isə az.",
       ratioAria: "Təlimin 80 faizi təcrübə, 20 faizi nəzəriyyədir",
@@ -238,7 +242,7 @@ const ruUi: Ui = {
     keywords: [
       "курсы ораторского мастерства", "курсы дикции", "курсы речи", "тренинг публичных выступлений", "культура речи", "риторика",
       "харизматичный оратор", "курсы личностного развития", "тренинги личностного развития", "тренинг-центр", "тренинги в Баку",
-      "курсы ораторского мастерства в Баку", "курсы дикции в Баку", "тренинги в Азербайджане", "стоимость курсов ораторского мастерства",
+      "курсы ораторского мастерства в Баку", "курсы дикции в Баку", "тренинги в Азербайджане", "стоимость курсов ораторского мастерства", "тренинги с сертификатом",
       "корпоративный тренинг", "Karnegi Klub",
     ],
     locale: "ru_RU",
@@ -274,7 +278,7 @@ const ruUi: Ui = {
     seoTitle: "Курсы ораторского мастерства, дикции и речи в Баку",
     seoText: (programs: string) => [
       "Karnegi Klub — тренинг-центр в Баку, работающий с 2011 года. На курсах ораторского мастерства, курсах речи и тренингах личностного развития мы учим свободно и уверенно выступать перед аудиторией.",
-      "На тренинге «Харизматичный оратор» работаем над основами риторики, дикцией, темпом речи и паузами, осанкой, жестами и зрительным контактом. 80% тренинга — практика: каждый участник выступает и получает обратную связь. Культура речи и личностный рост становятся здесь навыком, а не теорией.",
+      "На тренинге «Харизматичный оратор» работаем над основами риторики, дикцией, темпом речи и паузами, осанкой, жестами и зрительным контактом. 80% тренинга — практика: каждый участник выступает и получает обратную связь. Все открытые тренинги завершаются выдачей сертификата. Культура речи и личностный рост становятся здесь навыком, а не теорией.",
       `Наши курсы личностного развития: ${programs}. Для компаний проводим корпоративные тренинги по общению, презентации, продажам и мотивации.`,
     ],
     faqTitle: "Частые вопросы",
@@ -286,6 +290,10 @@ const ruUi: Ui = {
       {
         q: "Есть ли курс дикции?",
         a: "Работа над дикцией, темпом речи, паузами и голосом — основная часть тренинга «Харизматичный оратор». Можно заниматься и индивидуально.",
+      },
+      {
+        q: "Выдаётся ли сертификат?",
+        a: "Да. Все открытые тренинги завершаются выдачей сертификата: каждый участник, прошедший тренинг, получает сертификат Karnegi Klub.",
       },
       {
         q: "Для кого курс ораторского мастерства?",
@@ -345,7 +353,7 @@ const ruUi: Ui = {
     programs: {
       title: "Тренинги",
       lead: "Проходят в открытых группах, индивидуально и в корпоративном формате. 80% тренинга — практика: каждый участник выступает много раз.",
-      meta: "Курсы ораторского мастерства, речи и личностного развития в Баку: Харизматичный оратор, Карта мышления, Генератор идей, Time Management, Эффективные продажи, Управление стрессом.",
+      meta: "Курсы ораторского мастерства, речи и личностного развития в Баку с сертификатом: Харизматичный оратор, Карта мышления, Генератор идей, Time Management, Эффективные продажи, Управление стрессом.",
       also: "Также",
       practiceTitle: "На тренинге много говорите вы. А мы — мало.",
       ratioAria: "80% тренинга — практика, 20% — теория",

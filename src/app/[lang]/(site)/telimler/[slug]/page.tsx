@@ -35,6 +35,8 @@ export default async function ProgramPage({ params }: { params: Params }) {
     name: p.title,
     description: p.lead,
     inLanguage: lang,
+    // Bütün açıq təlimlər sertifikatla bitir
+    educationalCredentialAwarded: lang === "ru" ? "Сертификат Karnegi Klub" : "Karnegi Klub sertifikatı",
     provider: { "@type": "Organization", name: site.legalName, url: site.url },
   };
 
