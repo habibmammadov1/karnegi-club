@@ -21,7 +21,7 @@ function tooMany(ip: string) {
 
 const clean = (v: FormDataEntryValue | null, max: number) => String(v ?? "").trim().slice(0, max);
 
-export async function submitLead(source: "contact" | "trial", lang: string, form: FormData): Promise<boolean> {
+export async function submitLead(source: "contact" | "trial" | "chat", lang: string, form: FormData): Promise<boolean> {
   const name = clean(form.get("name"), 120) || [clean(form.get("firstName"), 60), clean(form.get("lastName"), 60)].filter(Boolean).join(" ");
   const phone = clean(form.get("phone"), 40);
   const program = clean(form.get("program"), 80) || null;
@@ -44,7 +44,7 @@ export async function submitLead(source: "contact" | "trial", lang: string, form
       const programs = (await loadContent("az")).programs;
       const title = program === "korporativ" ? "Korporativ təlim" : (programs.find((p) => p.slug === program)?.title ?? program);
       await notifyTelegram([
-        `<b>🔔 Yeni müraciət</b> · ${source === "trial" ? "Sınaq dərsi" : "Əlaqə forması"} · ${lang === "ru" ? "RU" : "AZ"}`,
+        `<b>🔔 Yeni müraciət</b> · ${{ trial: "Sınaq dərsi", chat: "Çat köməkçisi", contact: "Əlaqə forması" }[source]} · ${lang === "ru" ? "RU" : "AZ"}`,
         `👤 ${tgEscape(name)}`,
         `📞 <a href="tel:${phone.replace(/[^\d+]/g, "")}">${tgEscape(phone)}</a>`,
         ...(title ? [`🎓 ${tgEscape(title)}`] : []),

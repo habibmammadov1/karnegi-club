@@ -5,7 +5,7 @@ import { langFrom, pageMeta, type Lang } from "@/i18n";
 
 // Məxfilik siyasəti: saytdakı formalarla hansı məlumatın toplandığı və necə istifadə olunduğu.
 
-const UPDATED = "2026-12-18"; // mətni dəyişəndə yeniləyin
+const UPDATED = "2026-12-20"; // mətni dəyişəndə yeniləyin
 
 const text: Record<Lang, { title: string; lead: string; updated: string; blocks: { h: string; p: string[] }[] }> = {
   az: {
@@ -40,6 +40,13 @@ const text: Record<Lang, { title: string; lead: string; updated: string; blocks:
           "Sayt ziyarətçilər üçün cookie qoymur və reklam və ya analitika izləyicilərindən istifadə etmir.",
           "Brauzerinizin yaddaşında (localStorage) yalnız sınaq dərsi pəncərəsinin artıq göstərildiyi qeyd olunur ki, o, təkrar açılmasın.",
           "Əlaqə səhifəsindəki Google Maps xəritəsi yalnız siz “Xəritəni göstər” düyməsinə basdıqda yüklənir. Bundan sonra Google öz qaydalarına uyğun cookie qoya bilər.",
+        ],
+      },
+      {
+        h: "Çat köməkçisi",
+        p: [
+          "Saytdakı çat köməkçisinin cavablarını Google Gemini süni intellekt xidməti yazır. Suallarınız cavab hazırlamaq üçün Google-a göndərilir və Google onları öz xidmətlərini yaxşılaşdırmaq üçün istifadə edə bilər. Çatda şəxsi və ya həssas məlumat yazmayın.",
+          "Zəng sifariş edəndə çatda yazdığınız ad və telefon nömrəsi Google-a göndərilmir: o, müraciət formaları kimi birbaşa bizim bazamıza yazılır.",
         ],
       },
       {
@@ -82,6 +89,13 @@ const text: Record<Lang, { title: string; lead: string; updated: string; blocks:
           "Сайт не устанавливает cookie для посетителей и не использует рекламные или аналитические трекеры.",
           "В памяти браузера (localStorage) сохраняется только отметка о том, что окно пробного урока уже показывалось, чтобы оно не появлялось снова.",
           "Карта Google Maps на странице контактов загружается только после нажатия кнопки «Показать карту». После этого Google может устанавливать cookie по своим правилам.",
+        ],
+      },
+      {
+        h: "Чат-помощник",
+        p: [
+          "Ответы чат-помощника на сайте пишет сервис искусственного интеллекта Google Gemini. Ваши вопросы передаются Google для подготовки ответа, и Google может использовать их для улучшения своих сервисов. Не пишите в чате личную или конфиденциальную информацию.",
+          "Имя и номер телефона, которые вы оставляете в чате для обратного звонка, в Google не передаются: они, как и заявки из форм, сразу сохраняются в нашей базе.",
         ],
       },
       {

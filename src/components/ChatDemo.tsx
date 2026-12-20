@@ -4,11 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import type { Content } from "@/content";
 import { useContent, useLang } from "@/components/LangProvider";
 import { lp, type Lang } from "@/i18n";
+import { askAssistant } from "@/lib/assistant";
+import { submitLead } from "@/lib/leads";
 
-// DEMO: süni intellekt köməkçisinin görünüşü. Cavablar hələlik açar sözlərə görə hazır mətnlərdir,
-// heç bir xidmətə qoşulmayıb.
+// Çat köməkçisi. Cavabları Gemini yazır (src/lib/assistant.ts); açar yoxdursa, limit dolubsa və ya
+// xəta olsa, aşağıdakı açar-söz cavabları işləyir. Qeydiyyat/qiymət istəyəndə ad və telefon
+// soruşulur və müraciət birbaşa bazaya yazılır (Gemini-yə getmir).
 
-type Msg = { from: "bot" | "user"; text: string; link?: { label: string; href: string } };
+type Msg = { from: "bot" | "user"; text: string; link?: { label: string; href: string }; call?: boolean };
 
 const TEXT = {
   az: {
@@ -22,7 +25,14 @@ const TEXT = {
     placeholder: "Sualınızı yazın…",
     input: "Sualınız",
     send: "Göndər",
-    note: "Demo versiya: cavablar nümunədir.",
+    note: "Cavabları süni intellekt yazır və səhv ola bilər. Suallar Google Gemini ilə emal olunur.",
+    askName: "Komandamız sizə zəng edib ətraflı məlumat versin. Adınızı yazın, zəhmət olmasa.",
+    askPhone: "Telefon nömrənizi yazın (məsələn, +994 50 123 45 67).",
+    badPhone: "Nömrə düzgün görünmür. Yenidən yazın, zəhmət olmasa.",
+    thanks: "Təşəkkür edirik! Müraciətiniz qəbul edildi, tezliklə zəng edəcəyik.",
+    failed: "Müraciəti göndərmək alınmadı. Bizə birbaşa zəng edin və ya WhatsApp-da yazın.",
+    namePh: "Adınız…",
+    phonePh: "Telefon nömrəniz…",
   },
   ru: {
     hello: "Здравствуйте! Я помощник Karnegi Klub. Спросите меня о тренингах, ценах и записи.",
@@ -35,7 +45,14 @@ const TEXT = {
     placeholder: "Напишите вопрос…",
     input: "Ваш вопрос",
     send: "Отправить",
-    note: "Демо-версия: ответы приведены для примера.",
+    note: "Ответы пишет искусственный интеллект, возможны ошибки. Вопросы обрабатываются Google Gemini.",
+    askName: "Наша команда перезвонит и всё подробно расскажет. Напишите, пожалуйста, ваше имя.",
+    askPhone: "Напишите номер телефона (например, +994 50 123 45 67).",
+    badPhone: "Номер выглядит неверно. Напишите ещё раз, пожалуйста.",
+    thanks: "Спасибо! Заявка принята, мы скоро позвоним.",
+    failed: "Не удалось отправить заявку. Позвоните нам или напишите в WhatsApp.",
+    namePh: "Ваше имя…",
+    phonePh: "Ваш номер…",
   },
 };
 
@@ -45,7 +62,8 @@ type Rule = { keys: string[]; answer: (c: Content, lang: Lang) => Omit<Msg, "fro
 const RULES: Record<Lang, Rule[]> = {
   az: [
     { keys: ["endirim", "kampaniya", "aksiya", "скидк", "акци"], answer: (c, l) => ({ text: `${c.promo.title}. ${c.promo.text}`, link: { label: c.promo.primary.label, href: lp(l, c.promo.primary.href) } }) },
-    { keys: ["qiymət", "neçəyə", "pul", "ödəniş", "dəyər", "цен", "стоим", "сколько"], answer: (c, l) => ({ text: `Qiymət təlimə və formata (qrup, fərdi, korporativ) görə dəyişir. Hazırda ${c.promo.title.toLocaleLowerCase("az")}. Dəqiq məbləği komandamız sizə zəng edib deyəcək.`, link: { label: "Müraciət et", href: lp(l, "/elaqe#muraciet") } }) },
+    { keys: ["qiymət", "neçəyə", "pul", "ödəniş", "dəyər", "цен", "стоим", "сколько"], answer: (c, l) => ({ text: `Qiymət təlimə və formata (qrup, fərdi, korporativ) görə dəyişir. Hazırda ${c.promo.title.toLocaleLowerCase("az")}. Dəqiq məbləği komandamız sizə zəng edib deyəcək.`, call: true }) },
+    { keys: ["qeydiyyat", "yazıl", "zəng edin", "zəng sifariş", "запис", "перезвон"], answer: () => ({ text: "Məmnuniyyətlə!", call: true }) },
     { keys: ["ünvan", "harada", "yer", "ofis", "адрес", "где"], answer: (c, l) => ({ text: `Ofisimiz: ${c.site.address}.`, link: { label: "Xəritədə bax", href: lp(l, "/elaqe") } }) },
     { keys: ["telefon", "nömrə", "zəng", "əlaqə", "whatsapp", "номер", "звон"], answer: (c) => ({ text: `Bizə ${c.site.phones[0]} nömrəsi ilə zəng edə və ya WhatsApp-da yaza bilərsiniz.` }) },
     { keys: ["korporativ", "şirkət", "komanda", "işçi", "корпорат", "компани"], answer: (_c, l) => ({ text: "Şirkətlər üçün ünsiyyət, təqdimat, satış və motivasiya təlimləri keçiririk. Proqramı komandanızın ehtiyacına görə qururuq.", link: { label: "Korporativ təlimlər", href: lp(l, "/korporativ") } }) },
@@ -55,7 +73,8 @@ const RULES: Record<Lang, Rule[]> = {
   ],
   ru: [
     { keys: ["скидк", "акци", "endirim", "kampaniya"], answer: (c, l) => ({ text: `${c.promo.title}. ${c.promo.text}`, link: { label: c.promo.primary.label, href: lp(l, c.promo.primary.href) } }) },
-    { keys: ["цен", "стоим", "сколько", "оплат", "qiymət", "neçəyə"], answer: (c, l) => ({ text: `Стоимость зависит от тренинга и формата (группа, индивидуально, корпоративно). Сейчас действует ${c.promo.title.toLocaleLowerCase("ru")}. Точную сумму вам сообщит наша команда по телефону.`, link: { label: "Оставить заявку", href: lp(l, "/elaqe#muraciet") } }) },
+    { keys: ["цен", "стоим", "сколько", "оплат", "qiymət", "neçəyə"], answer: (c, l) => ({ text: `Стоимость зависит от тренинга и формата (группа, индивидуально, корпоративно). Сейчас действует ${c.promo.title.toLocaleLowerCase("ru")}. Точную сумму вам сообщит наша команда по телефону.`, call: true }) },
+    { keys: ["запис", "перезвон", "позвон", "qeydiyyat", "yazıl"], answer: () => ({ text: "С удовольствием!", call: true }) },
     { keys: ["адрес", "где", "офис", "наход", "ünvan", "harada"], answer: (c, l) => ({ text: `Наш офис: ${c.site.address}.`, link: { label: "Посмотреть на карте", href: lp(l, "/elaqe") } }) },
     { keys: ["телефон", "номер", "звон", "связ", "whatsapp", "telefon", "nömrə"], answer: (c) => ({ text: `Позвоните нам по номеру ${c.site.phones[0]} или напишите в WhatsApp.` }) },
     { keys: ["корпорат", "компани", "команд", "сотрудник", "korporativ", "şirkət"], answer: (_c, l) => ({ text: "Проводим для компаний тренинги общения, презентации, продаж и мотивации. Программу строим под задачи вашей команды.", link: { label: "Корпоративные тренинги", href: lp(l, "/korporativ") } }) },
@@ -66,8 +85,8 @@ const RULES: Record<Lang, Rule[]> = {
 };
 
 const FALLBACK: Record<Lang, (l: Lang) => Omit<Msg, "from">> = {
-  az: (l) => ({ text: "Bu sualı komandamıza ötürə bilərəm. Tez cavab üçün WhatsApp-da yazın və ya müraciət formunu doldurun.", link: { label: "Müraciət et", href: lp(l, "/elaqe#muraciet") } }),
-  ru: (l) => ({ text: "Я могу передать этот вопрос нашей команде. Для быстрого ответа напишите в WhatsApp или заполните форму заявки.", link: { label: "Оставить заявку", href: lp(l, "/elaqe#muraciet") } }),
+  az: () => ({ text: "Bu sualı komandamıza ötürə bilərəm.", call: true }),
+  ru: () => ({ text: "Я могу передать этот вопрос нашей команде.", call: true }),
 };
 
 function reply(q: string, lang: Lang, c: Content): Msg {
@@ -84,6 +103,9 @@ export default function ChatDemo() {
   const [msgs, setMsgs] = useState<Msg[]>([{ from: "bot", text: tx.hello }]);
   const [typing, setTyping] = useState(false);
   const [text, setText] = useState("");
+  // Zəng sifarişi: əvvəl ad, sonra telefon soruşulur
+  const [step, setStep] = useState<"name" | "phone" | null>(null);
+  const [leadName, setLeadName] = useState("");
   const list = useRef<HTMLDivElement | null>(null);
   const input = useRef<HTMLInputElement | null>(null);
 
@@ -99,16 +121,42 @@ export default function ChatDemo() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const send = (q: string) => {
+  const bot = (m: Omit<Msg, "from">) => {
+    setMsgs((all) => [...all, { from: "bot", ...m }, ...(m.call ? [{ from: "bot" as const, text: tx.askName }] : [])]);
+    if (m.call) setStep("name");
+  };
+
+  const send = async (q: string) => {
     const v = q.trim();
     if (!v || typing) return;
-    setMsgs((m) => [...m, { from: "user", text: v }]);
+    const history = [...msgs, { from: "user" as const, text: v }];
+    setMsgs(history);
     setText("");
-    setTyping(true);
-    window.setTimeout(() => {
-      setMsgs((m) => [...m, reply(v, lang, content)]);
+
+    if (step === "name") {
+      setLeadName(v.slice(0, 120));
+      setStep("phone");
+      bot({ text: tx.askPhone });
+      return;
+    }
+    if (step === "phone") {
+      if (v.replace(/\D/g, "").length < 7) return bot({ text: tx.badPhone });
+      setTyping(true);
+      const form = new FormData();
+      form.set("name", leadName);
+      form.set("phone", v);
+      const ok = await submitLead("chat", lang, form).catch(() => false);
       setTyping(false);
-    }, 900);
+      setStep(null);
+      return bot({ text: ok ? tx.thanks : tx.failed });
+    }
+
+    setTyping(true);
+    const ai = await askAssistant(lang, history.map(({ from, text }) => ({ from, text }))).catch(() => null);
+    setTyping(false);
+    if (!ai) return bot(reply(v, lang, content));
+    const call = ai.includes("[ZENG]");
+    bot({ text: ai.replace(/\s*\[ZENG\]\s*/g, " ").trim(), call });
   };
 
   return (
@@ -144,7 +192,7 @@ export default function ChatDemo() {
             <img src="/icon.png" alt="" width={40} height={40} />
             <div>
               <p className="chat__name">
-                {tx.name} <span>Demo</span>
+                {tx.name} <span>AI</span>
               </p>
               <p className="chat__status">{tx.status}</p>
             </div>
@@ -187,7 +235,16 @@ export default function ChatDemo() {
               send(text);
             }}
           >
-            <input ref={input} value={text} onChange={(e) => setText(e.target.value)} placeholder={tx.placeholder} aria-label={tx.input} />
+            <input
+              ref={input}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder={step === "name" ? tx.namePh : step === "phone" ? tx.phonePh : tx.placeholder}
+              aria-label={step === "name" ? tx.namePh : step === "phone" ? tx.phonePh : tx.input}
+              type={step === "phone" ? "tel" : "text"}
+              autoComplete={step === "name" ? "name" : step === "phone" ? "tel" : "off"}
+              maxLength={600}
+            />
             <button type="submit" aria-label={tx.send} disabled={!text.trim() || typing}>
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                 <path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="currentColor" />

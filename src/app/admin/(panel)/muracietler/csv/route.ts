@@ -6,7 +6,7 @@ import { bakuTime, STATUS } from "../status";
 // Müraciətləri Excel-də açılan CSV kimi verir. Səhifədəki filtr (status, axtarış) eynilə tətbiq olunur.
 // Ayırıcı ";" və UTF-8 BOM: Azərbaycan dilli Excel faylı birbaşa düzgün sütunlarla və hərflərlə açır.
 
-const SOURCE: Record<string, string> = { contact: "Əlaqə forması", trial: "Sınaq dərsi" };
+const SOURCE: Record<string, string> = { contact: "Əlaqə forması", trial: "Sınaq dərsi", chat: "Çat köməkçisi" };
 
 // "=", "@" ilə başlayan xana Excel-də düstur kimi işləyə bilər. Telefon (+994 ...) toxunulmur.
 function cell(v: unknown) {

@@ -43,6 +43,18 @@ Yeni müraciət gələndə Telegram-a mesaj gedir: ad, telefon, təlim, haradan 
 
 Dəyişənlər boşdursa, bildiriş göndərilmir; müraciət yenə bazaya yazılır.
 
+## Çat köməkçisi (Gemini)
+
+Saytdakı çat saytın bütün məzmununa (admin paneldə redaktə olunan) əsasən cavab verir. Cavabları Google Gemini yazır, pulsuz planda.
+
+1. https://aistudio.google.com/apikey açın, Google hesabı ilə daxil olun, **Create API key** basın.
+2. Vercel → Settings → Environment Variables (Production): `GEMINI_API_KEY`. Sonra Redeploy.
+
+- Açar yoxdursa, pulsuz limit dolubsa və ya Gemini cavab vermirsə, çat sadə açar-söz cavablarına keçir.
+- Bir ziyarətçi saatda 30 sualdan çox verə bilməz.
+- Ziyarətçi qeydiyyat və ya qiymət istəyəndə çat ad və telefon soruşur. Müraciət "Çat köməkçisi" mənbəyi ilə Müraciətlər bölməsinə düşür və Telegram bildirişi gəlir.
+- Pulsuz planda Google suallardan öz məhsullarını yaxşılaşdırmaq üçün istifadə edə bilər. Bu, məxfilik siyasətində yazılıb. Ad və telefon Google-a getmir.
+
 ## Şifrəni unutduqda
 
 - **Redaktor:** admin onun şifrəsini **İstifadəçilər** bölməsindən yeniləyir.

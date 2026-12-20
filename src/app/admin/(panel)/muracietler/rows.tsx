@@ -16,7 +16,7 @@ export type Lead = {
   when: string;
 };
 
-const SOURCE: Record<string, string> = { contact: "Əlaqə forması", trial: "Sınaq dərsi" };
+const SOURCE: Record<string, string> = { contact: "Əlaqə forması", trial: "Sınaq dərsi", chat: "Çat köməkçisi" };
 
 function Row({ lead, programs, canDelete }: { lead: Lead; programs?: Record<string, string>; canDelete: boolean }) {
   const [status, setStatus] = useState(lead.status);
