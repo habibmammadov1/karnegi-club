@@ -1550,6 +1550,62 @@ img {
 .legal a {
   color: var(--blue);
 }
+/* Ana səhifənin sonundakı SEO mətni və tez-tez verilən suallar */
+.seo {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+.seo p {
+  margin: 14px 0 0;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+.seo__faq .h2 {
+  margin-bottom: 8px;
+}
+.faq {
+  border-bottom: 1px solid rgba(6, 43, 64, 0.12);
+}
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: "+";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--sky);
+  color: var(--blue);
+  font-size: 20px;
+  font-weight: 500;
+  transition: transform 0.25s var(--ease, ease);
+}
+.faq[open] summary::after {
+  transform: rotate(45deg);
+}
+.faq p {
+  margin: 0 0 18px;
+}
+@media (max-width: 860px) {
+  .seo {
+    grid-template-columns: 1fr;
+  }
+}
 .legal__updated {
   font-size: 14px;
   opacity: 0.6;

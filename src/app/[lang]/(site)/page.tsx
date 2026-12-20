@@ -17,9 +17,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const lang = await langFrom(params);
-  const { facts, heroVideo, photos, site, stories, trainer } = await loadContent(lang);
+  const { facts, heroVideo, photos, programs, site, stories, trainer } = await loadContent(lang);
   const t = ui[lang].home;
 
+  const faq = t.faq(site.address);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
@@ -31,11 +32,19 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     address: { "@type": "PostalAddress", streetAddress: site.address, addressLocality: lang === "ru" ? "Баку" : "Bakı", addressCountry: "AZ" },
     sameAs: Object.values(site.social),
     founder: { "@type": "Person", name: trainer.name },
+    areaServed: { "@type": "City", name: lang === "ru" ? "Баку" : "Bakı" },
+    knowsAbout: ui[lang].meta.keywords.slice(0, 12),
+  };
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       <section className="wrap stories-wrap">
         <Stories stories={stories} />
@@ -148,6 +157,24 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </Link>
         </div>
         <ReviewCards lang={lang} limit={3} />
+      </section>
+
+      <section className="section wrap seo">
+        <div className="seo__text">
+          <h2 className="h2">{t.seoTitle}</h2>
+          {t.seoText(programs.map((p) => p.title).join(", ")).map((para) => (
+            <p key={para.slice(0, 24)}>{para}</p>
+          ))}
+        </div>
+        <div className="seo__faq">
+          <h2 className="h2">{t.faqTitle}</h2>
+          {faq.map((f) => (
+            <details key={f.q} className="faq">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
       </section>
 
       <ClientLogos lang={lang} />

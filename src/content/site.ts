@@ -6,7 +6,7 @@ export const site = {
   legalName: "Karnegi Klub Treninq Mərkəzi",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://karnegi.az",
   description:
-    "2011-ci ildən bəri natiqlik, ünsiyyət, satış və şəxsi inkişaf təlimləri. Auditoriya qarşısında sərbəst danışmağı Dr. Nəcəf Allahverdiyevlə öyrənin.",
+    "Bakıda natiqlik, diksiya və nitq kursları, şəxsi inkişaf və korporativ təlimlər. Karnegi Klub təlim mərkəzi 2011-ci ildən: auditoriya qarşısında inamla danışmağı öyrənin.",
   founded: 2011,
   phones: ["+994 55 444 14 00", "+994 77 444 14 00"],
   email: "info@karnegi.az",

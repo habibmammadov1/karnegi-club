@@ -29,13 +29,18 @@ const azUi = {
   close: "Bağla",
 
   meta: {
-    title: "Karnegi Klub — natiqlik və şəxsi inkişaf təlimləri",
-    keywords: ["natiqlik kursu", "natiqlik təlimi", "ünsiyyət təlimi", "şəxsi inkişaf", "satış təlimi", "korporativ təlim", "Bakı", "Karnegi Klub"],
+    title: "Natiqlik, diksiya və nitq kursları Bakıda — Karnegi Klub",
+    keywords: [
+      "natiqlik kursu", "diksiya kursu", "nitq kursu", "natiqlik təlimi", "diksiya təlimi", "nitq mədəniyyəti", "xarizmatik natiq",
+      "şəxsi inkişaf kursları", "şəxsi inkişaf təlimləri", "fərdi inkişaf", "ritorika", "təlim mərkəzi", "treninq", "trening",
+      "Bakıda natiqlik kursu", "Bakıda diksiya kursu", "Bakıda nitq kursu", "Bakıda təlimlər", "Azərbaycanda təlimlər",
+      "natiqlik kursu qiyməti", "diksiya kursu qiyməti", "korporativ təlim", "Karnegi Klub",
+    ],
     locale: "az_AZ",
   },
 
   footer: {
-    note: "Natiqlik, ünsiyyət və şəxsi inkişaf təlimləri. 2011-ci ildən.",
+    note: "Bakıda natiqlik, diksiya, nitq və şəxsi inkişaf təlimləri. 2011-ci ildən.",
     programs: "Təlimlər",
     pages: "Səhifələr",
     contact: "Əlaqə",
@@ -61,6 +66,32 @@ const azUi = {
     about: "Haqqımızda",
     reviewsTitle: "Məzunlar nə deyir",
     allReviews: "Bütün fikirlər",
+    // Axtarış sistemləri üçün mətn bloku və tez-tez verilən suallar (ana səhifənin sonunda)
+    seoTitle: "Bakıda natiqlik, diksiya və nitq kursları",
+    seoText: (programs: string) => [
+      "Karnegi Klub 2011-ci ildən Bakıda fəaliyyət göstərən təlim mərkəzidir. Natiqlik kursu, nitq kursu və şəxsi inkişaf təlimləri ilə insanlara auditoriya qarşısında sərbəst və inamla danışmağı öyrədirik.",
+      "“Xarizmatik Natiq” treninqində ritorikanın əsasları, diksiya, nitqin sürəti və pauzalar, duruş, jestlər və göz kontaktı üzərində işləyirik. Təlimin 80 faizi təcrübədir: hər iştirakçı çıxış edir və rəy alır. Nitq mədəniyyəti və fərdi inkişaf burada nəzəriyyə yox, vərdişə çevrilir.",
+      `Şəxsi inkişaf kurslarımız: ${programs}. Şirkətlər üçün ünsiyyət, təqdimat, satış və motivasiya üzrə korporativ təlimlər keçiririk.`,
+    ],
+    faqTitle: "Tez-tez verilən suallar",
+    faq: (address: string) => [
+      {
+        q: "Natiqlik və diksiya kursunun qiyməti nə qədərdir?",
+        a: "Qiymət təlimə və formata (qrup, fərdi və ya korporativ) görə dəyişir. Müraciət edin, komandamız sizə zəng edib dəqiq məbləği və yaxın qrupun başlama tarixini deyəcək.",
+      },
+      {
+        q: "Diksiya kursu varmı?",
+        a: "Diksiya, nitqin sürəti, pauzalar və səs üzərində iş “Xarizmatik Natiq” təliminin əsas hissəsidir. Fərdi formatda da öyrənmək mümkündür.",
+      },
+      {
+        q: "Natiqlik kursu kimlər üçündür?",
+        a: "Auditoriya qarşısında həyəcanlanan, nitqini və ünsiyyətini gücləndirmək istəyən hər kəs üçün: tələbələr, rəhbərlər, satış mütəxəssisləri, müəllimlər və sahibkarlar.",
+      },
+      {
+        q: "Təlimlər harada keçirilir?",
+        a: `Bakıda, ofisimizdə: ${address}.`,
+      },
+    ],
   },
 
   blocks: {
@@ -110,7 +141,7 @@ const azUi = {
     programs: {
       title: "Təlimlər",
       lead: "Açıq qruplarda, fərdi və korporativ formatda keçirilir. Təlimin 80 faizi təcrübədir: hər iştirakçı dəfələrlə çıxış edir.",
-      meta: "Karnegi Klubun açıq təlimləri: Xarizmatik Natiq, Beyin Xəritəsi, İdeyalar Generatoru, Time Management, Effektiv Satış, Stressin idarə edilməsi.",
+      meta: "Bakıda natiqlik, nitq və şəxsi inkişaf təlimləri: Xarizmatik Natiq, Beyin Xəritəsi, İdeyalar Generatoru, Time Management, Effektiv Satış, Stressin idarə edilməsi.",
       also: "Həmçinin",
       practiceTitle: "Təlimdə çox danışırsınız. Biz isə az.",
       ratioAria: "Təlimin 80 faizi təcrübə, 20 faizi nəzəriyyədir",
@@ -120,7 +151,7 @@ const azUi = {
         "İştirakçılar bütün qrup önündə, cütlükdə, üçlükdə və kiçik qruplarda çıxış edir. Nəzəriyyə yalnız bacarığı göstərmək və nəticəni müzakirə etmək üçündür.",
     },
     program: {
-      metaTitle: (title: string) => `${title} təlimi`,
+      metaTitle: (title: string) => `${title} təlimi Bakıda`,
       forWhom: "Kimlər üçündür",
       gains: "Nə qazanacaqsınız",
       outline: "Proqram",
@@ -131,7 +162,7 @@ const azUi = {
     corporate: {
       title: "Korporativ təlimlər",
       lead: "Ünsiyyət və təqdimat bacarıqları, effektiv və psixoloji satış, motivasiya və komanda ruhu. Proqramı şirkətinizin ehtiyacına görə qururuq.",
-      meta: "Şirkətlər üçün ünsiyyət, təqdimat, satış və motivasiya təlimləri. Proqram komandanızın ehtiyacına görə qurulur.",
+      meta: "Bakıda şirkətlər üçün korporativ treninqlər: ünsiyyət, təqdimat, natiqlik, satış və motivasiya. Proqram komandanızın ehtiyacına görə qurulur.",
       applyTitle: "Korporativ təklif alın",
       applyText: "Komandanız və məqsədiniz barədə qısaca yazın, sizə uyğun proqram təklif edək.",
     },
@@ -160,7 +191,7 @@ const azUi = {
     about: {
       title: "Haqqımızda",
       lead: "2011-ci ildən natiqlik, ünsiyyət və şəxsi inkişaf təlimləri.",
-      meta: "Karnegi Klub Treninq Mərkəzi 2011-ci ildə Dr. Nəcəf Allahverdiyev tərəfindən təsis edilib. Mərkəz və təlimçi haqqında.",
+      meta: "Karnegi Klub Treninq Mərkəzi: 2011-ci ildən Bakıda natiqlik və şəxsi inkişaf təlimləri. Təsisçi və təlimçi Dr. Nəcəf Allahverdiyev.",
       stageAlt: "səhnədə çıxış edir",
     },
     reviews: {
@@ -203,13 +234,18 @@ const ruUi: Ui = {
   close: "Закрыть",
 
   meta: {
-    title: "Karnegi Klub — тренинги ораторского мастерства и личностного развития",
-    keywords: ["курсы ораторского мастерства", "тренинг публичных выступлений", "тренинг общения", "личностное развитие", "тренинг продаж", "корпоративный тренинг", "Баку", "Karnegi Klub"],
+    title: "Курсы ораторского мастерства и дикции в Баку — Karnegi Klub",
+    keywords: [
+      "курсы ораторского мастерства", "курсы дикции", "курсы речи", "тренинг публичных выступлений", "культура речи", "риторика",
+      "харизматичный оратор", "курсы личностного развития", "тренинги личностного развития", "тренинг-центр", "тренинги в Баку",
+      "курсы ораторского мастерства в Баку", "курсы дикции в Баку", "тренинги в Азербайджане", "стоимость курсов ораторского мастерства",
+      "корпоративный тренинг", "Karnegi Klub",
+    ],
     locale: "ru_RU",
   },
 
   footer: {
-    note: "Тренинги ораторского мастерства, общения и личностного развития. С 2011 года.",
+    note: "Курсы ораторского мастерства, дикции, речи и личностного развития в Баку. С 2011 года.",
     programs: "Тренинги",
     pages: "Страницы",
     contact: "Контакты",
@@ -235,6 +271,31 @@ const ruUi: Ui = {
     about: "О нас",
     reviewsTitle: "Что говорят выпускники",
     allReviews: "Все отзывы",
+    seoTitle: "Курсы ораторского мастерства, дикции и речи в Баку",
+    seoText: (programs: string) => [
+      "Karnegi Klub — тренинг-центр в Баку, работающий с 2011 года. На курсах ораторского мастерства, курсах речи и тренингах личностного развития мы учим свободно и уверенно выступать перед аудиторией.",
+      "На тренинге «Харизматичный оратор» работаем над основами риторики, дикцией, темпом речи и паузами, осанкой, жестами и зрительным контактом. 80% тренинга — практика: каждый участник выступает и получает обратную связь. Культура речи и личностный рост становятся здесь навыком, а не теорией.",
+      `Наши курсы личностного развития: ${programs}. Для компаний проводим корпоративные тренинги по общению, презентации, продажам и мотивации.`,
+    ],
+    faqTitle: "Частые вопросы",
+    faq: (address: string) => [
+      {
+        q: "Сколько стоит курс ораторского мастерства и дикции?",
+        a: "Стоимость зависит от тренинга и формата (группа, индивидуально или корпоративно). Оставьте заявку — мы перезвоним и назовём точную сумму и дату старта ближайшей группы.",
+      },
+      {
+        q: "Есть ли курс дикции?",
+        a: "Работа над дикцией, темпом речи, паузами и голосом — основная часть тренинга «Харизматичный оратор». Можно заниматься и индивидуально.",
+      },
+      {
+        q: "Для кого курс ораторского мастерства?",
+        a: "Для всех, кто волнуется перед аудиторией и хочет развить речь и общение: студентов, руководителей, специалистов по продажам, преподавателей и предпринимателей.",
+      },
+      {
+        q: "Где проходят тренинги?",
+        a: `В Баку, в нашем офисе: ${address}.`,
+      },
+    ],
   },
 
   blocks: {
@@ -284,7 +345,7 @@ const ruUi: Ui = {
     programs: {
       title: "Тренинги",
       lead: "Проходят в открытых группах, индивидуально и в корпоративном формате. 80% тренинга — практика: каждый участник выступает много раз.",
-      meta: "Открытые тренинги Karnegi Klub: Харизматичный оратор, Карта мышления, Генератор идей, Time Management, Эффективные продажи, Управление стрессом.",
+      meta: "Курсы ораторского мастерства, речи и личностного развития в Баку: Харизматичный оратор, Карта мышления, Генератор идей, Time Management, Эффективные продажи, Управление стрессом.",
       also: "Также",
       practiceTitle: "На тренинге много говорите вы. А мы — мало.",
       ratioAria: "80% тренинга — практика, 20% — теория",
@@ -294,7 +355,7 @@ const ruUi: Ui = {
         "Участники выступают перед всей группой, в парах, тройках и малых группах. Теория нужна лишь для того, чтобы показать навык и обсудить результат.",
     },
     program: {
-      metaTitle: (title: string) => `Тренинг «${title}»`,
+      metaTitle: (title: string) => `Тренинг «${title}» в Баку`,
       forWhom: "Для кого",
       gains: "Что вы получите",
       outline: "Программа",
@@ -305,7 +366,7 @@ const ruUi: Ui = {
     corporate: {
       title: "Корпоративные тренинги",
       lead: "Навыки общения и презентации, эффективные и психологические продажи, мотивация и командный дух. Программу строим под задачи вашей компании.",
-      meta: "Тренинги общения, презентации, продаж и мотивации для компаний. Программа строится под задачи вашей команды.",
+      meta: "Корпоративные тренинги в Баку: общение, презентация, ораторское мастерство, продажи и мотивация. Программа строится под задачи вашей команды.",
       applyTitle: "Получите корпоративное предложение",
       applyText: "Коротко расскажите о команде и целях — мы предложим подходящую программу.",
     },
