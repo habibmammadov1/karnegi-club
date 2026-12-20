@@ -30,7 +30,31 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
 ];
 
+// Köhnə WordPress saytının (karnegi.az) ünvanları: Google-dakı linklər və mövqe yeni səhifələrə keçsin.
+// Eyni adlı səhifələr (/elaqe, /telimler, /haqqimizda ...) yönləndirmə tələb etmir.
+// Mağaza, səbət, demo dərslər kimi şablon qalıqları qəsdən 404 verir.
+const oldSite: [string, string][] = [
+  ["/natiqlik-kursu", "/telimler/xarizmatik-natiq"],
+  ["/mind-map-beyin-xeritesi-kursu", "/telimler/beyin-xeritesi"],
+  ["/ideyalar-generatoru-kursu", "/telimler/ideyalar-generatoru"],
+  ["/time-management-treninqi", "/telimler/time-management"],
+  ["/effektiv-satish-telimi", "/telimler/effektiv-satis"],
+  ["/stressin-idare-edilmesi-treninqi", "/telimler/stress-management"],
+  ["/bio-lecturer", "/haqqimizda"],
+  ["/faq", "/"],
+  ["/home-learning", "/"],
+  ["/courses-grid", "/telimler"],
+  ["/home-courses", "/telimler"],
+  ["/gallery/:path*", "/qalereya"],
+  ["/gallery_category/:path*", "/qalereya"],
+  ["/testimonials/:path*", "/fikirler"],
+  ["/testimonials_category/:path*", "/fikirler"],
+];
+
 const nextConfig: NextConfig = {
+  async redirects() {
+    return oldSite.map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
