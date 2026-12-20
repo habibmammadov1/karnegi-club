@@ -169,19 +169,25 @@ export default function ChatDemo() {
         aria-controls="chat-panel"
         aria-label={open ? tx.close : tx.open}
       >
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-          {open ? (
-            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-          ) : (
-            <path
-              d="M12 3c5 0 9 3.4 9 7.6 0 4.2-4 7.6-9 7.6-1 0-2-.1-2.9-.4L4.5 20l1-3.6C4 15 3 12.9 3 10.6 3 6.4 7 3 12 3z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinejoin="round"
-            />
-          )}
-        </svg>
+        <span className="chat-launch__core">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+            {open ? (
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            ) : (
+              <>
+                <path
+                  d="M12 3c5 0 9 3.4 9 7.6 0 4.2-4 7.6-9 7.6-1 0-2-.1-2.9-.4L4.5 20l1-3.6C4 15 3 12.9 3 10.6 3 6.4 7 3 12 3z"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinejoin="round"
+                />
+                <path className="chat-launch__spark" d="M12 6.2l1.15 3.1 3.1 1.15-3.1 1.15L12 14.7l-1.15-3.1-3.1-1.15 3.1-1.15z" fill="currentColor" />
+                <path className="chat-launch__spark chat-launch__spark--sm" d="M16.6 5.4l.45 1 1 .45-1 .45-.45 1-.45-1-1-.45 1-.45z" fill="currentColor" />
+              </>
+            )}
+          </svg>
+        </span>
         {!open && <span className="chat-launch__badge">AI</span>}
       </button>
 
