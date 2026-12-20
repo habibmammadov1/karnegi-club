@@ -32,6 +32,17 @@
 3. `/admin/giris` səhifəsini açın. Bazada istifadəçi yoxdursa, ilk admin yaratma forması çıxır və `ADMIN_SETUP_CODE` soruşulur.
 4. Digər işçiləri **İstifadəçilər** bölməsindən əlavə edin.
 
+## Telegram bildirişi
+
+Yeni müraciət gələndə Telegram-a mesaj gedir: ad, telefon, təlim, haradan gəldiyi və admin panelə link.
+
+1. Telegram-da **@BotFather** → `/newbot` → bota ad verin. Verdiyi tokeni saxlayın.
+2. Bota (və ya botu əlavə etdiyiniz qrupa) istənilən mesaj yazın.
+3. Brauzerdə `https://api.telegram.org/bot<TOKEN>/getUpdates` açın. `"chat":{"id": ...}` rəqəmi çat ID-sidir (qrupda mənfi rəqəmdir).
+4. Vercel → Settings → Environment Variables (Production): `TELEGRAM_BOT_TOKEN` və `TELEGRAM_CHAT_ID`. Bir neçə çat üçün ID-ləri vergüllə yazın. Sonra Redeploy.
+
+Dəyişənlər boşdursa, bildiriş göndərilmir; müraciət yenə bazaya yazılır.
+
 ## Şifrəni unutduqda
 
 - **Redaktor:** admin onun şifrəsini **İstifadəçilər** bölməsindən yeniləyir.

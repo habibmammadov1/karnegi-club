@@ -1,7 +1,10 @@
 "use server";
 
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { query } from "@/db";
+import { loadContent } from "@/content/store";
+import { notifyTelegram, tgEscape } from "@/lib/telegram";
 
 // Saytdakı formalardan (əlaqə, sınaq dərsi) gələn müraciəti bazaya yazır.
 // Spam qarşısı: bir IP-dən saatda 10 müraciət.
@@ -35,6 +38,19 @@ export async function submitLead(source: "contact" | "trial", lang: string, form
       source,
       lang === "ru" ? "ru" : "az",
     ]);
+    // Bildiriş cavabdan sonra gedir: ziyarətçi Telegram-ı gözləmir
+    const host = (await headers()).get("host");
+    after(async () => {
+      const programs = (await loadContent("az")).programs;
+      const title = program === "korporativ" ? "Korporativ təlim" : (programs.find((p) => p.slug === program)?.title ?? program);
+      await notifyTelegram([
+        `<b>🔔 Yeni müraciət</b> · ${source === "trial" ? "Sınaq dərsi" : "Əlaqə forması"} · ${lang === "ru" ? "RU" : "AZ"}`,
+        `👤 ${tgEscape(name)}`,
+        `📞 <a href="tel:${phone.replace(/[^\d+]/g, "")}">${tgEscape(phone)}</a>`,
+        ...(title ? [`🎓 ${tgEscape(title)}`] : []),
+        ...(host ? [`\n<a href="https://${host}/admin/muracietler">Admin paneldə aç</a>`] : []),
+      ]);
+    });
     return true;
   } catch (e) {
     console.error("Müraciət yazılmadı:", (e as Error).message);
